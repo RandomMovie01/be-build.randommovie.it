@@ -1,0 +1,11 @@
+{
+  "name": "be-randommovie-build",
+  "private": true,
+  "description": "Build di produzione del BE di RandomMovie.it (bundle esbuild generato da random-movie-be). Non modificare a mano.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "NODE_ENV=prod node server.js"
+  }
+}
