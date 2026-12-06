@@ -93344,8 +93344,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.20";
-  BUILD = "39";
+  VERSION3 = "1.0.23";
+  BUILD = "42";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -109210,9 +109210,6 @@ function toDiscoverMovieParams(filters, locale) {
   }
   if (typeof filters.originCountry?.id === "string") {
     params.withOriginCountry = filters.originCountry.id;
-  }
-  if (typeof filters.originalLanguage?.id === "string") {
-    params.withOriginalLanguage = filters.originalLanguage.id;
   }
   const voteAverageRange = toRange(filters.voteAverageRange);
   if (voteAverageRange !== void 0) {

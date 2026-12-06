@@ -86,7 +86,6 @@ export interface MovieFilters {
   genres: NamedId<number>[]; // Genres (ids from GenreEnum). Default [].
   genresMatchAll: boolean; // If true, the movie must have ALL the genres (AND); if false, at least one (OR). Default false.
   originCountry?: NamedId<string>; // Country of origin of the movie. id: ISO 3166-1 alpha-2 code, e.g. { "id": "IT", "name": "Italy" }.
-  originalLanguage?: NamedId<string>; // Original language of the movie. id: ISO 639-1 code, e.g. { "id": "it", "name": "Italian" }.
   keywords: NamedId<number>[]; // Keywords (ids from search_keyword). Default [].
   keywordsMatchAll: boolean; // If true, the movie must have ALL the keywords. Default false.
   director?: NamedId<number>; // Director (id from search_director).
