@@ -93322,6 +93322,14 @@ function stringToBoolean(str2 = "false") {
 function getRandomInt(n3) {
   return Math.floor(Math.random() * n3);
 }
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = getRandomInt(i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 function parseOptionalInt(value) {
   if (value === void 0) {
     return void 0;
@@ -93344,8 +93352,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.23";
-  BUILD = "42";
+  VERSION3 = "1.0.24";
+  BUILD = "43";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -107945,6 +107953,62 @@ init_testing();
 init_external2();
 init_external2();
 
+// src/clients/tmdb/models/watch-provider.model.ts
+var TmdbWatchProvider = class {
+  constructor(obj) {
+    this.providerId = 0;
+    this.providerName = "";
+    this.logoPath = void 0;
+    this.displayPriority = void 0;
+    if (obj != null) {
+      this.providerId = obj.provider_id ?? this.providerId;
+      this.providerName = obj.provider_name ?? this.providerName;
+      this.logoPath = obj.logo_path;
+      this.displayPriority = obj.display_priority;
+    }
+  }
+};
+
+// src/clients/tmdb/models/movie-watch-providers.response.ts
+var TmdbCountryWatchProviders = class {
+  constructor(obj) {
+    /** TMDB page listing the offers. */
+    this.link = void 0;
+    this.flatrate = [];
+    this.free = [];
+    this.ads = [];
+    this.rent = [];
+    this.buy = [];
+    if (obj != null) {
+      this.link = obj.link;
+      this.flatrate = toWatchProviders(obj.flatrate);
+      this.free = toWatchProviders(obj.free);
+      this.ads = toWatchProviders(obj.ads);
+      this.rent = toWatchProviders(obj.rent);
+      this.buy = toWatchProviders(obj.buy);
+    }
+  }
+};
+var MovieWatchProvidersResponse = class {
+  constructor(obj) {
+    this.id = 0;
+    /** Keyed by country, ISO 3166-1 alpha-2. */
+    this.results = /* @__PURE__ */ new Map();
+    if (obj != null) {
+      this.id = obj.id ?? this.id;
+      this.results = new Map(
+        Object.entries(obj.results ?? {}).map(([country, providers]) => [
+          country,
+          new TmdbCountryWatchProviders(providers)
+        ])
+      );
+    }
+  }
+};
+function toWatchProviders(items) {
+  return (items ?? []).map((i) => new TmdbWatchProvider(i));
+}
+
 // src/clients/tmdb/models/tmdb-movie.model.ts
 var TmdbMovieListItem = class {
   constructor(obj) {
@@ -108035,6 +108099,7 @@ var TmdbMovieDetails = class {
       this.video = obj.video ?? this.video;
       this.voteAverage = obj.vote_average ?? this.voteAverage;
       this.voteCount = obj.vote_count ?? this.voteCount;
+      this.watchProviders = obj["watch/providers"] != null ? new MovieWatchProvidersResponse(obj["watch/providers"]) : void 0;
     }
   }
 };
@@ -108151,62 +108216,6 @@ var MovieVideosResponse = class {
     }
   }
 };
-
-// src/clients/tmdb/models/watch-provider.model.ts
-var TmdbWatchProvider = class {
-  constructor(obj) {
-    this.providerId = 0;
-    this.providerName = "";
-    this.logoPath = void 0;
-    this.displayPriority = void 0;
-    if (obj != null) {
-      this.providerId = obj.provider_id ?? this.providerId;
-      this.providerName = obj.provider_name ?? this.providerName;
-      this.logoPath = obj.logo_path;
-      this.displayPriority = obj.display_priority;
-    }
-  }
-};
-
-// src/clients/tmdb/models/movie-watch-providers.response.ts
-var TmdbCountryWatchProviders = class {
-  constructor(obj) {
-    /** TMDB page listing the offers. */
-    this.link = void 0;
-    this.flatrate = [];
-    this.free = [];
-    this.ads = [];
-    this.rent = [];
-    this.buy = [];
-    if (obj != null) {
-      this.link = obj.link;
-      this.flatrate = toWatchProviders(obj.flatrate);
-      this.free = toWatchProviders(obj.free);
-      this.ads = toWatchProviders(obj.ads);
-      this.rent = toWatchProviders(obj.rent);
-      this.buy = toWatchProviders(obj.buy);
-    }
-  }
-};
-var MovieWatchProvidersResponse = class {
-  constructor(obj) {
-    this.id = 0;
-    /** Keyed by country, ISO 3166-1 alpha-2. */
-    this.results = /* @__PURE__ */ new Map();
-    if (obj != null) {
-      this.id = obj.id ?? this.id;
-      this.results = new Map(
-        Object.entries(obj.results ?? {}).map(([country, providers]) => [
-          country,
-          new TmdbCountryWatchProviders(providers)
-        ])
-      );
-    }
-  }
-};
-function toWatchProviders(items) {
-  return (items ?? []).map((i) => new TmdbWatchProvider(i));
-}
 
 // src/clients/tmdb/models/person-movie-credits.response.ts
 var TmdbMovieCastCredit = class extends TmdbMovieListItem {
@@ -108328,8 +108337,13 @@ var POSTER_SIZE = "w600_and_h900_bestv2";
 async function discoverMovie(params) {
   return new DiscoverMovieResponse(await get("/discover/movie", params.toTmdbParams()));
 }
-async function getMovieDetails(movieId, language) {
-  return new TmdbMovieDetails(await get(`/movie/${movieId}`, { language }));
+async function getMovieDetails(movieId, language, withWatchProviders = false) {
+  return new TmdbMovieDetails(
+    await get(`/movie/${movieId}`, {
+      language,
+      append_to_response: withWatchProviders ? "watch/providers" : void 0
+    })
+  );
 }
 async function getMovieCredits(movieId, language) {
   return new MovieCreditsResponse(await get(`/movie/${movieId}/credits`, { language }));
@@ -109076,6 +109090,41 @@ router3.get(
 // src/routes/movie.routes.ts
 var import_express4 = __toESM(require_express2());
 
+// src/dtos/roll-movie.dto.ts
+var RollMovieRequestDto = class {
+  constructor(obj) {
+    /** Missing or malformed fields are ignored. */
+    this.filters = {};
+    /** Movies the roll must not return (already rolled or pinned by the user). */
+    this.excludedMovieIds = [];
+    if (obj != null) {
+      this.filters = obj.filters != null && typeof obj.filters === "object" ? obj.filters : {};
+      this.excludedMovieIds = Array.isArray(obj.excludedMovieIds) ? obj.excludedMovieIds.filter((i) => Number.isInteger(i)) : [];
+    }
+  }
+};
+var RollMovieResponseDto = class {
+  constructor(obj) {
+    /** Null if no movie was found. */
+    this.movie = null;
+    /**
+     * Where the movie can be watched in the locale's country, as GET /movie/:movieId/watch-providers
+     * would answer: the client needs not ask. Null without a movie.
+     */
+    this.watchProviders = null;
+    /**
+     * No movie, only because every movie matching the filters was excluded: the user has already
+     * seen them all.
+     */
+    this.allExcluded = false;
+    if (obj != null) {
+      this.movie = obj.movie ?? this.movie;
+      this.watchProviders = obj.watchProviders ?? this.watchProviders;
+      this.allExcluded = obj.allExcluded ?? this.allExcluded;
+    }
+  }
+};
+
 // src/clients/tmdb/models/discover-movie-params.model.ts
 var DiscoverMovieParams = class {
   /**
@@ -109183,6 +109232,8 @@ var DiscoverMovieParams = class {
 // src/mappers/discover-movie-params.mapper.ts
 var AND_SEPARATOR = ",";
 var OR_SEPARATOR = "|";
+var FULL_VOTE_AVERAGE_RANGE = [0, 10];
+var MIN_VOTE_COUNT = 50;
 function toDiscoverMovieParams(filters, locale) {
   const params = new DiscoverMovieParams();
   params.language = locale.language;
@@ -109202,6 +109253,7 @@ function toDiscoverMovieParams(filters, locale) {
     params.withRuntimeLte = runtimeRange[1];
   }
   params.withGenres = joinIds(filters.genres, filters.genresMatchAll);
+  params.withoutGenres = joinIds(filters.excludedGenres, false);
   params.withKeywords = joinIds(filters.keywords, filters.keywordsMatchAll);
   params.withCast = joinIds(filters.cast, filters.castMatchAll);
   const directorId = toIds(filters.director ? [filters.director] : [])[0];
@@ -109212,9 +109264,10 @@ function toDiscoverMovieParams(filters, locale) {
     params.withOriginCountry = filters.originCountry.id;
   }
   const voteAverageRange = toRange(filters.voteAverageRange);
-  if (voteAverageRange !== void 0) {
+  if (voteAverageRange !== void 0 && (voteAverageRange[0] > FULL_VOTE_AVERAGE_RANGE[0] || voteAverageRange[1] < FULL_VOTE_AVERAGE_RANGE[1])) {
     params.voteAverageGte = voteAverageRange[0];
     params.voteAverageLte = voteAverageRange[1];
+    params.voteCountGte = MIN_VOTE_COUNT;
   }
   return params;
 }
@@ -109253,51 +109306,60 @@ async function getDirectedMovieIds(personId, language) {
 
 // src/services/movie.service.ts
 var MAX_DISCOVER_PAGE = 500;
-var MAX_ROLL_ATTEMPTS = 16;
+var MAX_ROLL_PAGES = 16;
+var MAX_ROLL_CANDIDATES = 16;
 var ROLL_MONETIZATION_TYPES = ["flatrate", "free", "ads"];
-async function rollMovie(filters, locale) {
+async function rollMovie(filters, excludedMovieIds, locale) {
   const params = toDiscoverMovieParams(filters, locale);
   params.withWatchMonetizationTypes = ROLL_MONETIZATION_TYPES.join("|");
   params.withWatchProviders ??= MAIN_WATCH_PROVIDER_IDS.join("|");
   params.watchRegion ??= locale.country;
-  const discovery = await discoverMovie(params);
-  if (discovery.totalPages <= 0) {
-    return null;
+  const firstPage = await discoverMovie(params);
+  if (firstPage.totalPages <= 0) {
+    return new RollMovieResponseDto();
   }
-  const directedMovieIds = params.withCrew !== void 0 ? await getDirectedMovieIds(Number(params.withCrew), locale.language) : [];
+  const directedMovieIds = params.withCrew !== void 0 ? new Set(await getDirectedMovieIds(Number(params.withCrew), locale.language)) : void 0;
+  const excluded = new Set(excludedMovieIds);
   const watchRegion = params.watchRegion ?? locale.country;
   const watchProviderIds = params.withWatchProviders?.split("|").map((id) => Number(id)) ?? [];
-  const lastPage = Math.min(discovery.totalPages, MAX_DISCOVER_PAGE);
-  for (let attempt = 0; attempt < MAX_ROLL_ATTEMPTS; attempt++) {
-    const pageParams = new DiscoverMovieParams(params);
-    pageParams.page = getRandomInt(lastPage) + 1;
-    const candidate = await pickRandomMovie(
-      pageParams,
-      directedMovieIds
+  const lastPage = Math.min(firstPage.totalPages, MAX_DISCOVER_PAGE);
+  const pages = shuffle(
+    Array.from({ length: lastPage }, (_, i) => i + 1)
+  ).slice(0, MAX_ROLL_PAGES);
+  let checkedCandidates = 0;
+  let foundExcluded = false;
+  for (const page of pages) {
+    const results = page === firstPage.page ? firstPage.results : await getDiscoverPage(params, page);
+    const matching = results.filter(
+      (i) => directedMovieIds === void 0 || directedMovieIds.has(i.id)
     );
-    if (candidate === void 0) {
-      continue;
-    }
-    const watchProviders = await getMovieWatchProviders(
-      candidate.id
+    const candidates = matching.filter(
+      (i) => !excluded.has(i.id)
     );
-    if (!isWatchable(watchProviders.results.get(watchRegion), watchProviderIds)) {
-      continue;
+    foundExcluded ||= candidates.length < matching.length;
+    for (const candidate of shuffle(candidates)) {
+      if (checkedCandidates >= MAX_ROLL_CANDIDATES) {
+        return new RollMovieResponseDto();
+      }
+      checkedCandidates++;
+      const movie = await getMovieDetails(
+        candidate.id,
+        locale.language,
+        true
+      );
+      const countryWatchProviders = movie.watchProviders?.results.get(watchRegion);
+      if (countryWatchProviders !== void 0 && isWatchable(countryWatchProviders, watchProviderIds)) {
+        return new RollMovieResponseDto({
+          movie: toMovieDto(await withOverview(movie)),
+          watchProviders: toCountryWatchProvidersDto(countryWatchProviders)
+        });
+      }
     }
-    return await getMovie(candidate.id, locale);
   }
-  return null;
+  return new RollMovieResponseDto({ allExcluded: foundExcluded && pages.length === lastPage });
 }
 async function getMovie(movieId, locale) {
-  const movie = await getMovieDetails(movieId, locale.language);
-  if (!movie.overview) {
-    const fallback = await getMovieDetails(
-      movieId,
-      DEFAULT_LOCALE.language
-    );
-    movie.overview = fallback.overview;
-  }
-  return toMovieDto(movie);
+  return toMovieDto(await withOverview(await getMovieDetails(movieId, locale.language)));
 }
 async function getMovieCredits2(movieId, locale) {
   return toMovieCreditsDto(await getMovieCredits(movieId, locale.language));
@@ -109309,17 +109371,22 @@ async function getMovieVideos2(movieId, locale) {
   }
   return videos.results.map((i) => toVideoDto(i));
 }
-async function pickRandomMovie(params, allowedMovieIds) {
-  const response = await discoverMovie(params);
-  const candidates = response.results.filter(
-    (i) => allowedMovieIds.length === 0 || allowedMovieIds.includes(i.id)
-  );
-  return candidates.length > 0 ? candidates[getRandomInt(candidates.length)] : void 0;
+async function getDiscoverPage(params, page) {
+  const pageParams = new DiscoverMovieParams(params);
+  pageParams.page = page;
+  return (await discoverMovie(pageParams)).results;
+}
+async function withOverview(movie) {
+  if (!movie.overview) {
+    const fallback = await getMovieDetails(
+      movie.id,
+      DEFAULT_LOCALE.language
+    );
+    movie.overview = fallback.overview;
+  }
+  return movie;
 }
 function isWatchable(countryWatchProviders, watchProviderIds) {
-  if (countryWatchProviders === void 0) {
-    return false;
-  }
   return ROLL_MONETIZATION_TYPES.some((type) => {
     const offered = countryWatchProviders[type].map(
       (i) => i.providerId
@@ -109333,11 +109400,17 @@ var router4 = (0, import_express4.Router)();
 router4.post(
   "/random",
   asyncHandler(async (req, res) => {
-    const filters = req.body ?? {};
+    const request = new RollMovieRequestDto(req.body);
     if (DEBUG) {
-      console.log(`[DEBUG] <${(/* @__PURE__ */ new Date()).toISOString()}> Roll with filters:`, filters);
+      console.log(`[DEBUG] <${(/* @__PURE__ */ new Date()).toISOString()}> Roll with filters:`, request.filters);
     }
-    res.json(await rollMovie(filters, getRequestLocale(req)));
+    res.json(
+      await rollMovie(
+        request.filters,
+        request.excludedMovieIds,
+        getRequestLocale(req)
+      )
+    );
   })
 );
 router4.get(

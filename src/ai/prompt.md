@@ -1,4 +1,4 @@
-#### prompt_version_2.7
+#### prompt_version_2.8
 
 **REQUEST_ID:** REQUEST_ID_HERE
 
@@ -85,6 +85,7 @@ export interface MovieFilters {
   runtimeRange: [number, number]; // Runtime range in minutes. Default [0, 300].
   genres: NamedId<number>[]; // Genres (ids from GenreEnum). Default [].
   genresMatchAll: boolean; // If true, the movie must have ALL the genres (AND); if false, at least one (OR). Default false.
+  excludedGenres: NamedId<number>[]; // Genres the movie must NOT have (ids from GenreEnum), e.g. "no horror", "anything but animation". Never also in genres. Default [].
   originCountry?: NamedId<string>; // Country of origin of the movie. id: ISO 3166-1 alpha-2 code, e.g. { "id": "IT", "name": "Italy" }.
   keywords: NamedId<number>[]; // Keywords (ids from search_keyword). Default [].
   keywordsMatchAll: boolean; // If true, the movie must have ALL the keywords. Default false.
@@ -128,6 +129,9 @@ export interface MovieFilters {
   - "car" → "car," "race," "vehicle," "driving"\
   - "alien" → "alien," "UFO," "extraterrestrial," "space"\
   - "zombie" → "zombie," "apocalypse," "undead," "infection"
+
+- When the user rules a genre out ("no horror", "not animated", "anything but
+  a documentary"), put it in excludedGenres, not in genres.
 
 - The voteAverageRange field can also be expressed using descriptive terms
   provided by the user, such as "good", "decent", "Oscar-winning",
