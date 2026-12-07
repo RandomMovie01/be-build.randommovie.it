@@ -18344,17 +18344,17 @@ var require_router = __commonJS({
     var toString3 = Object.prototype.toString;
     var proto = module2.exports = function(options) {
       var opts = options || {};
-      function router9(req, res, next) {
-        router9.handle(req, res, next);
+      function router8(req, res, next) {
+        router8.handle(req, res, next);
       }
-      setPrototypeOf(router9, proto);
-      router9.params = {};
-      router9._params = [];
-      router9.caseSensitive = opts.caseSensitive;
-      router9.mergeParams = opts.mergeParams;
-      router9.strict = opts.strict;
-      router9.stack = [];
-      return router9;
+      setPrototypeOf(router8, proto);
+      router8.params = {};
+      router8._params = [];
+      router8.caseSensitive = opts.caseSensitive;
+      router8.mergeParams = opts.mergeParams;
+      router8.strict = opts.strict;
+      router8.stack = [];
+      return router8;
     };
     proto.param = function param(name, fn) {
       if (typeof name === "function") {
@@ -20946,7 +20946,7 @@ var require_application = __commonJS({
   "node_modules/express/lib/application.js"(exports2, module2) {
     "use strict";
     var finalhandler = require_finalhandler();
-    var Router9 = require_router();
+    var Router8 = require_router();
     var methods = require_methods();
     var middleware = require_init();
     var query = require_query();
@@ -21011,7 +21011,7 @@ var require_application = __commonJS({
     };
     app2.lazyrouter = function lazyrouter() {
       if (!this._router) {
-        this._router = new Router9({
+        this._router = new Router8({
           caseSensitive: this.enabled("case sensitive routing"),
           strict: this.enabled("strict routing")
         });
@@ -21020,17 +21020,17 @@ var require_application = __commonJS({
       }
     };
     app2.handle = function handle(req, res, callback) {
-      var router9 = this._router;
+      var router8 = this._router;
       var done = callback || finalhandler(req, res, {
         env: this.get("env"),
         onerror: logerror.bind(this)
       });
-      if (!router9) {
+      if (!router8) {
         debug2("no routes defined on app");
         done();
         return;
       }
-      router9.handle(req, res, done);
+      router8.handle(req, res, done);
     };
     app2.use = function use(fn) {
       var offset = 0;
@@ -21050,15 +21050,15 @@ var require_application = __commonJS({
         throw new TypeError("app.use() requires a middleware function");
       }
       this.lazyrouter();
-      var router9 = this._router;
+      var router8 = this._router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router9.use(path4, fn2);
+          return router8.use(path4, fn2);
         }
         debug2(".use app under %s", path4);
         fn2.mountpath = path4;
         fn2.parent = this;
-        router9.use(path4, function mounted_app(req, res, next) {
+        router8.use(path4, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             setPrototypeOf(req, orig.request);
@@ -22875,7 +22875,7 @@ var require_express = __commonJS({
     var mixin = require_merge_descriptors();
     var proto = require_application();
     var Route = require_route();
-    var Router9 = require_router();
+    var Router8 = require_router();
     var req = require_request();
     var res = require_response();
     exports2 = module2.exports = createApplication;
@@ -22898,7 +22898,7 @@ var require_express = __commonJS({
     exports2.request = req;
     exports2.response = res;
     exports2.Route = Route;
-    exports2.Router = Router9;
+    exports2.Router = Router8;
     exports2.json = bodyParser.json;
     exports2.query = require_query();
     exports2.raw = bodyParser.raw;
@@ -84321,6 +84321,479 @@ var init_dist4 = __esm({
   }
 });
 
+// node_modules/http-status-codes/build/cjs/legacy.js
+var require_legacy = __commonJS({
+  "node_modules/http-status-codes/build/cjs/legacy.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.USE_PROXY = exports2.UNSUPPORTED_MEDIA_TYPE = exports2.UNPROCESSABLE_ENTITY = exports2.UNAUTHORIZED = exports2.TOO_MANY_REQUESTS = exports2.TEMPORARY_REDIRECT = exports2.SWITCHING_PROTOCOLS = exports2.SERVICE_UNAVAILABLE = exports2.SEE_OTHER = exports2.RESET_CONTENT = exports2.REQUESTED_RANGE_NOT_SATISFIABLE = exports2.REQUEST_URI_TOO_LONG = exports2.REQUEST_TOO_LONG = exports2.REQUEST_TIMEOUT = exports2.REQUEST_HEADER_FIELDS_TOO_LARGE = exports2.PROXY_AUTHENTICATION_REQUIRED = exports2.PROCESSING = exports2.PRECONDITION_REQUIRED = exports2.PRECONDITION_FAILED = exports2.PERMANENT_REDIRECT = exports2.PAYMENT_REQUIRED = exports2.PARTIAL_CONTENT = exports2.OK = exports2.NOT_MODIFIED = exports2.NOT_IMPLEMENTED = exports2.NOT_FOUND = exports2.NOT_ACCEPTABLE = exports2.NON_AUTHORITATIVE_INFORMATION = exports2.NO_CONTENT = exports2.NETWORK_AUTHENTICATION_REQUIRED = exports2.MULTIPLE_CHOICES = exports2.MULTI_STATUS = exports2.MOVED_TEMPORARILY = exports2.MOVED_PERMANENTLY = exports2.METHOD_NOT_ALLOWED = exports2.METHOD_FAILURE = exports2.LOCKED = exports2.LENGTH_REQUIRED = exports2.INTERNAL_SERVER_ERROR = exports2.INSUFFICIENT_STORAGE = exports2.INSUFFICIENT_SPACE_ON_RESOURCE = exports2.IM_A_TEAPOT = exports2.HTTP_VERSION_NOT_SUPPORTED = exports2.GONE = exports2.GATEWAY_TIMEOUT = exports2.FORBIDDEN = exports2.FAILED_DEPENDENCY = exports2.EXPECTATION_FAILED = exports2.CREATED = exports2.CONTINUE = exports2.CONFLICT = exports2.BAD_REQUEST = exports2.BAD_GATEWAY = exports2.ACCEPTED = void 0;
+    exports2.ACCEPTED = 202;
+    exports2.BAD_GATEWAY = 502;
+    exports2.BAD_REQUEST = 400;
+    exports2.CONFLICT = 409;
+    exports2.CONTINUE = 100;
+    exports2.CREATED = 201;
+    exports2.EXPECTATION_FAILED = 417;
+    exports2.FAILED_DEPENDENCY = 424;
+    exports2.FORBIDDEN = 403;
+    exports2.GATEWAY_TIMEOUT = 504;
+    exports2.GONE = 410;
+    exports2.HTTP_VERSION_NOT_SUPPORTED = 505;
+    exports2.IM_A_TEAPOT = 418;
+    exports2.INSUFFICIENT_SPACE_ON_RESOURCE = 419;
+    exports2.INSUFFICIENT_STORAGE = 507;
+    exports2.INTERNAL_SERVER_ERROR = 500;
+    exports2.LENGTH_REQUIRED = 411;
+    exports2.LOCKED = 423;
+    exports2.METHOD_FAILURE = 420;
+    exports2.METHOD_NOT_ALLOWED = 405;
+    exports2.MOVED_PERMANENTLY = 301;
+    exports2.MOVED_TEMPORARILY = 302;
+    exports2.MULTI_STATUS = 207;
+    exports2.MULTIPLE_CHOICES = 300;
+    exports2.NETWORK_AUTHENTICATION_REQUIRED = 511;
+    exports2.NO_CONTENT = 204;
+    exports2.NON_AUTHORITATIVE_INFORMATION = 203;
+    exports2.NOT_ACCEPTABLE = 406;
+    exports2.NOT_FOUND = 404;
+    exports2.NOT_IMPLEMENTED = 501;
+    exports2.NOT_MODIFIED = 304;
+    exports2.OK = 200;
+    exports2.PARTIAL_CONTENT = 206;
+    exports2.PAYMENT_REQUIRED = 402;
+    exports2.PERMANENT_REDIRECT = 308;
+    exports2.PRECONDITION_FAILED = 412;
+    exports2.PRECONDITION_REQUIRED = 428;
+    exports2.PROCESSING = 102;
+    exports2.PROXY_AUTHENTICATION_REQUIRED = 407;
+    exports2.REQUEST_HEADER_FIELDS_TOO_LARGE = 431;
+    exports2.REQUEST_TIMEOUT = 408;
+    exports2.REQUEST_TOO_LONG = 413;
+    exports2.REQUEST_URI_TOO_LONG = 414;
+    exports2.REQUESTED_RANGE_NOT_SATISFIABLE = 416;
+    exports2.RESET_CONTENT = 205;
+    exports2.SEE_OTHER = 303;
+    exports2.SERVICE_UNAVAILABLE = 503;
+    exports2.SWITCHING_PROTOCOLS = 101;
+    exports2.TEMPORARY_REDIRECT = 307;
+    exports2.TOO_MANY_REQUESTS = 429;
+    exports2.UNAUTHORIZED = 401;
+    exports2.UNPROCESSABLE_ENTITY = 422;
+    exports2.UNSUPPORTED_MEDIA_TYPE = 415;
+    exports2.USE_PROXY = 305;
+    exports2.default = {
+      ACCEPTED: exports2.ACCEPTED,
+      BAD_GATEWAY: exports2.BAD_GATEWAY,
+      BAD_REQUEST: exports2.BAD_REQUEST,
+      CONFLICT: exports2.CONFLICT,
+      CONTINUE: exports2.CONTINUE,
+      CREATED: exports2.CREATED,
+      EXPECTATION_FAILED: exports2.EXPECTATION_FAILED,
+      FORBIDDEN: exports2.FORBIDDEN,
+      GATEWAY_TIMEOUT: exports2.GATEWAY_TIMEOUT,
+      GONE: exports2.GONE,
+      HTTP_VERSION_NOT_SUPPORTED: exports2.HTTP_VERSION_NOT_SUPPORTED,
+      IM_A_TEAPOT: exports2.IM_A_TEAPOT,
+      INSUFFICIENT_SPACE_ON_RESOURCE: exports2.INSUFFICIENT_SPACE_ON_RESOURCE,
+      INSUFFICIENT_STORAGE: exports2.INSUFFICIENT_STORAGE,
+      INTERNAL_SERVER_ERROR: exports2.INTERNAL_SERVER_ERROR,
+      LENGTH_REQUIRED: exports2.LENGTH_REQUIRED,
+      LOCKED: exports2.LOCKED,
+      METHOD_FAILURE: exports2.METHOD_FAILURE,
+      METHOD_NOT_ALLOWED: exports2.METHOD_NOT_ALLOWED,
+      MOVED_PERMANENTLY: exports2.MOVED_PERMANENTLY,
+      MOVED_TEMPORARILY: exports2.MOVED_TEMPORARILY,
+      MULTI_STATUS: exports2.MULTI_STATUS,
+      MULTIPLE_CHOICES: exports2.MULTIPLE_CHOICES,
+      NETWORK_AUTHENTICATION_REQUIRED: exports2.NETWORK_AUTHENTICATION_REQUIRED,
+      NO_CONTENT: exports2.NO_CONTENT,
+      NON_AUTHORITATIVE_INFORMATION: exports2.NON_AUTHORITATIVE_INFORMATION,
+      NOT_ACCEPTABLE: exports2.NOT_ACCEPTABLE,
+      NOT_FOUND: exports2.NOT_FOUND,
+      NOT_IMPLEMENTED: exports2.NOT_IMPLEMENTED,
+      NOT_MODIFIED: exports2.NOT_MODIFIED,
+      OK: exports2.OK,
+      PARTIAL_CONTENT: exports2.PARTIAL_CONTENT,
+      PAYMENT_REQUIRED: exports2.PAYMENT_REQUIRED,
+      PERMANENT_REDIRECT: exports2.PERMANENT_REDIRECT,
+      PRECONDITION_FAILED: exports2.PRECONDITION_FAILED,
+      PRECONDITION_REQUIRED: exports2.PRECONDITION_REQUIRED,
+      PROCESSING: exports2.PROCESSING,
+      PROXY_AUTHENTICATION_REQUIRED: exports2.PROXY_AUTHENTICATION_REQUIRED,
+      REQUEST_HEADER_FIELDS_TOO_LARGE: exports2.REQUEST_HEADER_FIELDS_TOO_LARGE,
+      REQUEST_TIMEOUT: exports2.REQUEST_TIMEOUT,
+      REQUEST_TOO_LONG: exports2.REQUEST_TOO_LONG,
+      REQUEST_URI_TOO_LONG: exports2.REQUEST_URI_TOO_LONG,
+      REQUESTED_RANGE_NOT_SATISFIABLE: exports2.REQUESTED_RANGE_NOT_SATISFIABLE,
+      RESET_CONTENT: exports2.RESET_CONTENT,
+      SEE_OTHER: exports2.SEE_OTHER,
+      SERVICE_UNAVAILABLE: exports2.SERVICE_UNAVAILABLE,
+      SWITCHING_PROTOCOLS: exports2.SWITCHING_PROTOCOLS,
+      TEMPORARY_REDIRECT: exports2.TEMPORARY_REDIRECT,
+      TOO_MANY_REQUESTS: exports2.TOO_MANY_REQUESTS,
+      UNAUTHORIZED: exports2.UNAUTHORIZED,
+      UNPROCESSABLE_ENTITY: exports2.UNPROCESSABLE_ENTITY,
+      UNSUPPORTED_MEDIA_TYPE: exports2.UNSUPPORTED_MEDIA_TYPE,
+      USE_PROXY: exports2.USE_PROXY
+    };
+  }
+});
+
+// node_modules/http-status-codes/build/cjs/utils.js
+var require_utils3 = __commonJS({
+  "node_modules/http-status-codes/build/cjs/utils.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.reasonPhraseToStatusCode = exports2.statusCodeToReasonPhrase = void 0;
+    exports2.statusCodeToReasonPhrase = {
+      "202": "Accepted",
+      "502": "Bad Gateway",
+      "400": "Bad Request",
+      "409": "Conflict",
+      "100": "Continue",
+      "201": "Created",
+      "417": "Expectation Failed",
+      "424": "Failed Dependency",
+      "403": "Forbidden",
+      "504": "Gateway Timeout",
+      "410": "Gone",
+      "505": "HTTP Version Not Supported",
+      "418": "I'm a teapot",
+      "419": "Insufficient Space on Resource",
+      "507": "Insufficient Storage",
+      "500": "Internal Server Error",
+      "411": "Length Required",
+      "423": "Locked",
+      "420": "Method Failure",
+      "405": "Method Not Allowed",
+      "301": "Moved Permanently",
+      "302": "Moved Temporarily",
+      "207": "Multi-Status",
+      "300": "Multiple Choices",
+      "511": "Network Authentication Required",
+      "204": "No Content",
+      "203": "Non Authoritative Information",
+      "406": "Not Acceptable",
+      "404": "Not Found",
+      "501": "Not Implemented",
+      "304": "Not Modified",
+      "200": "OK",
+      "206": "Partial Content",
+      "402": "Payment Required",
+      "308": "Permanent Redirect",
+      "412": "Precondition Failed",
+      "428": "Precondition Required",
+      "102": "Processing",
+      "103": "Early Hints",
+      "426": "Upgrade Required",
+      "407": "Proxy Authentication Required",
+      "431": "Request Header Fields Too Large",
+      "408": "Request Timeout",
+      "413": "Request Entity Too Large",
+      "414": "Request-URI Too Long",
+      "416": "Requested Range Not Satisfiable",
+      "205": "Reset Content",
+      "303": "See Other",
+      "503": "Service Unavailable",
+      "101": "Switching Protocols",
+      "307": "Temporary Redirect",
+      "429": "Too Many Requests",
+      "401": "Unauthorized",
+      "451": "Unavailable For Legal Reasons",
+      "422": "Unprocessable Entity",
+      "415": "Unsupported Media Type",
+      "305": "Use Proxy",
+      "421": "Misdirected Request"
+    };
+    exports2.reasonPhraseToStatusCode = {
+      "Accepted": 202,
+      "Bad Gateway": 502,
+      "Bad Request": 400,
+      "Conflict": 409,
+      "Continue": 100,
+      "Created": 201,
+      "Expectation Failed": 417,
+      "Failed Dependency": 424,
+      "Forbidden": 403,
+      "Gateway Timeout": 504,
+      "Gone": 410,
+      "HTTP Version Not Supported": 505,
+      "I'm a teapot": 418,
+      "Insufficient Space on Resource": 419,
+      "Insufficient Storage": 507,
+      "Internal Server Error": 500,
+      "Length Required": 411,
+      "Locked": 423,
+      "Method Failure": 420,
+      "Method Not Allowed": 405,
+      "Moved Permanently": 301,
+      "Moved Temporarily": 302,
+      "Multi-Status": 207,
+      "Multiple Choices": 300,
+      "Network Authentication Required": 511,
+      "No Content": 204,
+      "Non Authoritative Information": 203,
+      "Not Acceptable": 406,
+      "Not Found": 404,
+      "Not Implemented": 501,
+      "Not Modified": 304,
+      "OK": 200,
+      "Partial Content": 206,
+      "Payment Required": 402,
+      "Permanent Redirect": 308,
+      "Precondition Failed": 412,
+      "Precondition Required": 428,
+      "Processing": 102,
+      "Early Hints": 103,
+      "Upgrade Required": 426,
+      "Proxy Authentication Required": 407,
+      "Request Header Fields Too Large": 431,
+      "Request Timeout": 408,
+      "Request Entity Too Large": 413,
+      "Request-URI Too Long": 414,
+      "Requested Range Not Satisfiable": 416,
+      "Reset Content": 205,
+      "See Other": 303,
+      "Service Unavailable": 503,
+      "Switching Protocols": 101,
+      "Temporary Redirect": 307,
+      "Too Many Requests": 429,
+      "Unauthorized": 401,
+      "Unavailable For Legal Reasons": 451,
+      "Unprocessable Entity": 422,
+      "Unsupported Media Type": 415,
+      "Use Proxy": 305,
+      "Misdirected Request": 421
+    };
+  }
+});
+
+// node_modules/http-status-codes/build/cjs/utils-functions.js
+var require_utils_functions = __commonJS({
+  "node_modules/http-status-codes/build/cjs/utils-functions.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.getStatusText = exports2.getStatusCode = exports2.getReasonPhrase = void 0;
+    var utils_1 = require_utils3();
+    function getReasonPhrase(statusCode) {
+      var result = utils_1.statusCodeToReasonPhrase[statusCode.toString()];
+      if (!result) {
+        throw new Error("Status code does not exist: " + statusCode);
+      }
+      return result;
+    }
+    exports2.getReasonPhrase = getReasonPhrase;
+    function getStatusCode(reasonPhrase) {
+      var result = utils_1.reasonPhraseToStatusCode[reasonPhrase];
+      if (!result) {
+        throw new Error("Reason phrase does not exist: " + reasonPhrase);
+      }
+      return result;
+    }
+    exports2.getStatusCode = getStatusCode;
+    exports2.getStatusText = getReasonPhrase;
+  }
+});
+
+// node_modules/http-status-codes/build/cjs/status-codes.js
+var require_status_codes = __commonJS({
+  "node_modules/http-status-codes/build/cjs/status-codes.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.StatusCodes = void 0;
+    var StatusCodes5;
+    (function(StatusCodes6) {
+      StatusCodes6[StatusCodes6["CONTINUE"] = 100] = "CONTINUE";
+      StatusCodes6[StatusCodes6["SWITCHING_PROTOCOLS"] = 101] = "SWITCHING_PROTOCOLS";
+      StatusCodes6[StatusCodes6["PROCESSING"] = 102] = "PROCESSING";
+      StatusCodes6[StatusCodes6["EARLY_HINTS"] = 103] = "EARLY_HINTS";
+      StatusCodes6[StatusCodes6["OK"] = 200] = "OK";
+      StatusCodes6[StatusCodes6["CREATED"] = 201] = "CREATED";
+      StatusCodes6[StatusCodes6["ACCEPTED"] = 202] = "ACCEPTED";
+      StatusCodes6[StatusCodes6["NON_AUTHORITATIVE_INFORMATION"] = 203] = "NON_AUTHORITATIVE_INFORMATION";
+      StatusCodes6[StatusCodes6["NO_CONTENT"] = 204] = "NO_CONTENT";
+      StatusCodes6[StatusCodes6["RESET_CONTENT"] = 205] = "RESET_CONTENT";
+      StatusCodes6[StatusCodes6["PARTIAL_CONTENT"] = 206] = "PARTIAL_CONTENT";
+      StatusCodes6[StatusCodes6["MULTI_STATUS"] = 207] = "MULTI_STATUS";
+      StatusCodes6[StatusCodes6["MULTIPLE_CHOICES"] = 300] = "MULTIPLE_CHOICES";
+      StatusCodes6[StatusCodes6["MOVED_PERMANENTLY"] = 301] = "MOVED_PERMANENTLY";
+      StatusCodes6[StatusCodes6["MOVED_TEMPORARILY"] = 302] = "MOVED_TEMPORARILY";
+      StatusCodes6[StatusCodes6["SEE_OTHER"] = 303] = "SEE_OTHER";
+      StatusCodes6[StatusCodes6["NOT_MODIFIED"] = 304] = "NOT_MODIFIED";
+      StatusCodes6[StatusCodes6["USE_PROXY"] = 305] = "USE_PROXY";
+      StatusCodes6[StatusCodes6["TEMPORARY_REDIRECT"] = 307] = "TEMPORARY_REDIRECT";
+      StatusCodes6[StatusCodes6["PERMANENT_REDIRECT"] = 308] = "PERMANENT_REDIRECT";
+      StatusCodes6[StatusCodes6["BAD_REQUEST"] = 400] = "BAD_REQUEST";
+      StatusCodes6[StatusCodes6["UNAUTHORIZED"] = 401] = "UNAUTHORIZED";
+      StatusCodes6[StatusCodes6["PAYMENT_REQUIRED"] = 402] = "PAYMENT_REQUIRED";
+      StatusCodes6[StatusCodes6["FORBIDDEN"] = 403] = "FORBIDDEN";
+      StatusCodes6[StatusCodes6["NOT_FOUND"] = 404] = "NOT_FOUND";
+      StatusCodes6[StatusCodes6["METHOD_NOT_ALLOWED"] = 405] = "METHOD_NOT_ALLOWED";
+      StatusCodes6[StatusCodes6["NOT_ACCEPTABLE"] = 406] = "NOT_ACCEPTABLE";
+      StatusCodes6[StatusCodes6["PROXY_AUTHENTICATION_REQUIRED"] = 407] = "PROXY_AUTHENTICATION_REQUIRED";
+      StatusCodes6[StatusCodes6["REQUEST_TIMEOUT"] = 408] = "REQUEST_TIMEOUT";
+      StatusCodes6[StatusCodes6["CONFLICT"] = 409] = "CONFLICT";
+      StatusCodes6[StatusCodes6["GONE"] = 410] = "GONE";
+      StatusCodes6[StatusCodes6["LENGTH_REQUIRED"] = 411] = "LENGTH_REQUIRED";
+      StatusCodes6[StatusCodes6["PRECONDITION_FAILED"] = 412] = "PRECONDITION_FAILED";
+      StatusCodes6[StatusCodes6["REQUEST_TOO_LONG"] = 413] = "REQUEST_TOO_LONG";
+      StatusCodes6[StatusCodes6["REQUEST_URI_TOO_LONG"] = 414] = "REQUEST_URI_TOO_LONG";
+      StatusCodes6[StatusCodes6["UNSUPPORTED_MEDIA_TYPE"] = 415] = "UNSUPPORTED_MEDIA_TYPE";
+      StatusCodes6[StatusCodes6["REQUESTED_RANGE_NOT_SATISFIABLE"] = 416] = "REQUESTED_RANGE_NOT_SATISFIABLE";
+      StatusCodes6[StatusCodes6["EXPECTATION_FAILED"] = 417] = "EXPECTATION_FAILED";
+      StatusCodes6[StatusCodes6["IM_A_TEAPOT"] = 418] = "IM_A_TEAPOT";
+      StatusCodes6[StatusCodes6["INSUFFICIENT_SPACE_ON_RESOURCE"] = 419] = "INSUFFICIENT_SPACE_ON_RESOURCE";
+      StatusCodes6[StatusCodes6["METHOD_FAILURE"] = 420] = "METHOD_FAILURE";
+      StatusCodes6[StatusCodes6["MISDIRECTED_REQUEST"] = 421] = "MISDIRECTED_REQUEST";
+      StatusCodes6[StatusCodes6["UNPROCESSABLE_ENTITY"] = 422] = "UNPROCESSABLE_ENTITY";
+      StatusCodes6[StatusCodes6["LOCKED"] = 423] = "LOCKED";
+      StatusCodes6[StatusCodes6["FAILED_DEPENDENCY"] = 424] = "FAILED_DEPENDENCY";
+      StatusCodes6[StatusCodes6["UPGRADE_REQUIRED"] = 426] = "UPGRADE_REQUIRED";
+      StatusCodes6[StatusCodes6["PRECONDITION_REQUIRED"] = 428] = "PRECONDITION_REQUIRED";
+      StatusCodes6[StatusCodes6["TOO_MANY_REQUESTS"] = 429] = "TOO_MANY_REQUESTS";
+      StatusCodes6[StatusCodes6["REQUEST_HEADER_FIELDS_TOO_LARGE"] = 431] = "REQUEST_HEADER_FIELDS_TOO_LARGE";
+      StatusCodes6[StatusCodes6["UNAVAILABLE_FOR_LEGAL_REASONS"] = 451] = "UNAVAILABLE_FOR_LEGAL_REASONS";
+      StatusCodes6[StatusCodes6["INTERNAL_SERVER_ERROR"] = 500] = "INTERNAL_SERVER_ERROR";
+      StatusCodes6[StatusCodes6["NOT_IMPLEMENTED"] = 501] = "NOT_IMPLEMENTED";
+      StatusCodes6[StatusCodes6["BAD_GATEWAY"] = 502] = "BAD_GATEWAY";
+      StatusCodes6[StatusCodes6["SERVICE_UNAVAILABLE"] = 503] = "SERVICE_UNAVAILABLE";
+      StatusCodes6[StatusCodes6["GATEWAY_TIMEOUT"] = 504] = "GATEWAY_TIMEOUT";
+      StatusCodes6[StatusCodes6["HTTP_VERSION_NOT_SUPPORTED"] = 505] = "HTTP_VERSION_NOT_SUPPORTED";
+      StatusCodes6[StatusCodes6["INSUFFICIENT_STORAGE"] = 507] = "INSUFFICIENT_STORAGE";
+      StatusCodes6[StatusCodes6["NETWORK_AUTHENTICATION_REQUIRED"] = 511] = "NETWORK_AUTHENTICATION_REQUIRED";
+    })(StatusCodes5 = exports2.StatusCodes || (exports2.StatusCodes = {}));
+  }
+});
+
+// node_modules/http-status-codes/build/cjs/reason-phrases.js
+var require_reason_phrases = __commonJS({
+  "node_modules/http-status-codes/build/cjs/reason-phrases.js"(exports2) {
+    "use strict";
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ReasonPhrases = void 0;
+    var ReasonPhrases;
+    (function(ReasonPhrases2) {
+      ReasonPhrases2["ACCEPTED"] = "Accepted";
+      ReasonPhrases2["BAD_GATEWAY"] = "Bad Gateway";
+      ReasonPhrases2["BAD_REQUEST"] = "Bad Request";
+      ReasonPhrases2["CONFLICT"] = "Conflict";
+      ReasonPhrases2["CONTINUE"] = "Continue";
+      ReasonPhrases2["CREATED"] = "Created";
+      ReasonPhrases2["EXPECTATION_FAILED"] = "Expectation Failed";
+      ReasonPhrases2["FAILED_DEPENDENCY"] = "Failed Dependency";
+      ReasonPhrases2["FORBIDDEN"] = "Forbidden";
+      ReasonPhrases2["GATEWAY_TIMEOUT"] = "Gateway Timeout";
+      ReasonPhrases2["GONE"] = "Gone";
+      ReasonPhrases2["HTTP_VERSION_NOT_SUPPORTED"] = "HTTP Version Not Supported";
+      ReasonPhrases2["IM_A_TEAPOT"] = "I'm a teapot";
+      ReasonPhrases2["INSUFFICIENT_SPACE_ON_RESOURCE"] = "Insufficient Space on Resource";
+      ReasonPhrases2["INSUFFICIENT_STORAGE"] = "Insufficient Storage";
+      ReasonPhrases2["INTERNAL_SERVER_ERROR"] = "Internal Server Error";
+      ReasonPhrases2["LENGTH_REQUIRED"] = "Length Required";
+      ReasonPhrases2["LOCKED"] = "Locked";
+      ReasonPhrases2["METHOD_FAILURE"] = "Method Failure";
+      ReasonPhrases2["METHOD_NOT_ALLOWED"] = "Method Not Allowed";
+      ReasonPhrases2["MOVED_PERMANENTLY"] = "Moved Permanently";
+      ReasonPhrases2["MOVED_TEMPORARILY"] = "Moved Temporarily";
+      ReasonPhrases2["MULTI_STATUS"] = "Multi-Status";
+      ReasonPhrases2["MULTIPLE_CHOICES"] = "Multiple Choices";
+      ReasonPhrases2["NETWORK_AUTHENTICATION_REQUIRED"] = "Network Authentication Required";
+      ReasonPhrases2["NO_CONTENT"] = "No Content";
+      ReasonPhrases2["NON_AUTHORITATIVE_INFORMATION"] = "Non Authoritative Information";
+      ReasonPhrases2["NOT_ACCEPTABLE"] = "Not Acceptable";
+      ReasonPhrases2["NOT_FOUND"] = "Not Found";
+      ReasonPhrases2["NOT_IMPLEMENTED"] = "Not Implemented";
+      ReasonPhrases2["NOT_MODIFIED"] = "Not Modified";
+      ReasonPhrases2["OK"] = "OK";
+      ReasonPhrases2["PARTIAL_CONTENT"] = "Partial Content";
+      ReasonPhrases2["PAYMENT_REQUIRED"] = "Payment Required";
+      ReasonPhrases2["PERMANENT_REDIRECT"] = "Permanent Redirect";
+      ReasonPhrases2["PRECONDITION_FAILED"] = "Precondition Failed";
+      ReasonPhrases2["PRECONDITION_REQUIRED"] = "Precondition Required";
+      ReasonPhrases2["PROCESSING"] = "Processing";
+      ReasonPhrases2["EARLY_HINTS"] = "Early Hints";
+      ReasonPhrases2["UPGRADE_REQUIRED"] = "Upgrade Required";
+      ReasonPhrases2["PROXY_AUTHENTICATION_REQUIRED"] = "Proxy Authentication Required";
+      ReasonPhrases2["REQUEST_HEADER_FIELDS_TOO_LARGE"] = "Request Header Fields Too Large";
+      ReasonPhrases2["REQUEST_TIMEOUT"] = "Request Timeout";
+      ReasonPhrases2["REQUEST_TOO_LONG"] = "Request Entity Too Large";
+      ReasonPhrases2["REQUEST_URI_TOO_LONG"] = "Request-URI Too Long";
+      ReasonPhrases2["REQUESTED_RANGE_NOT_SATISFIABLE"] = "Requested Range Not Satisfiable";
+      ReasonPhrases2["RESET_CONTENT"] = "Reset Content";
+      ReasonPhrases2["SEE_OTHER"] = "See Other";
+      ReasonPhrases2["SERVICE_UNAVAILABLE"] = "Service Unavailable";
+      ReasonPhrases2["SWITCHING_PROTOCOLS"] = "Switching Protocols";
+      ReasonPhrases2["TEMPORARY_REDIRECT"] = "Temporary Redirect";
+      ReasonPhrases2["TOO_MANY_REQUESTS"] = "Too Many Requests";
+      ReasonPhrases2["UNAUTHORIZED"] = "Unauthorized";
+      ReasonPhrases2["UNAVAILABLE_FOR_LEGAL_REASONS"] = "Unavailable For Legal Reasons";
+      ReasonPhrases2["UNPROCESSABLE_ENTITY"] = "Unprocessable Entity";
+      ReasonPhrases2["UNSUPPORTED_MEDIA_TYPE"] = "Unsupported Media Type";
+      ReasonPhrases2["USE_PROXY"] = "Use Proxy";
+      ReasonPhrases2["MISDIRECTED_REQUEST"] = "Misdirected Request";
+    })(ReasonPhrases = exports2.ReasonPhrases || (exports2.ReasonPhrases = {}));
+  }
+});
+
+// node_modules/http-status-codes/build/cjs/index.js
+var require_cjs = __commonJS({
+  "node_modules/http-status-codes/build/cjs/index.js"(exports2) {
+    "use strict";
+    var __assign = exports2 && exports2.__assign || function() {
+      __assign = Object.assign || function(t) {
+        for (var s, i = 1, n3 = arguments.length; i < n3; i++) {
+          s = arguments[i];
+          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+            t[p] = s[p];
+        }
+        return t;
+      };
+      return __assign.apply(this, arguments);
+    };
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      Object.defineProperty(o, k2, { enumerable: true, get: function() {
+        return m[k];
+      } });
+    }) : (function(o, m, k, k2) {
+      if (k2 === void 0) k2 = k;
+      o[k2] = m[k];
+    }));
+    var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
+      for (var p in m) if (p !== "default" && !exports3.hasOwnProperty(p)) __createBinding(exports3, m, p);
+    };
+    var __importDefault = exports2 && exports2.__importDefault || function(mod) {
+      return mod && mod.__esModule ? mod : { "default": mod };
+    };
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    var legacy_1 = __importDefault(require_legacy());
+    var utils_functions_1 = require_utils_functions();
+    var utils_functions_2 = require_utils_functions();
+    Object.defineProperty(exports2, "getStatusCode", { enumerable: true, get: function() {
+      return utils_functions_2.getStatusCode;
+    } });
+    Object.defineProperty(exports2, "getReasonPhrase", { enumerable: true, get: function() {
+      return utils_functions_2.getReasonPhrase;
+    } });
+    Object.defineProperty(exports2, "getStatusText", { enumerable: true, get: function() {
+      return utils_functions_2.getStatusText;
+    } });
+    var status_codes_1 = require_status_codes();
+    Object.defineProperty(exports2, "StatusCodes", { enumerable: true, get: function() {
+      return status_codes_1.StatusCodes;
+    } });
+    var reason_phrases_1 = require_reason_phrases();
+    Object.defineProperty(exports2, "ReasonPhrases", { enumerable: true, get: function() {
+      return reason_phrases_1.ReasonPhrases;
+    } });
+    __exportStar(require_legacy(), exports2);
+    exports2.default = __assign(__assign({}, legacy_1.default), {
+      getStatusCode: utils_functions_1.getStatusCode,
+      getStatusText: utils_functions_1.getStatusText
+    });
+  }
+});
+
 // node_modules/fuzzball/lib/fbdifflib.js
 var require_fbdifflib = __commonJS({
   "node_modules/fuzzball/lib/fbdifflib.js"(exports2, module2) {
@@ -87521,7 +87994,7 @@ var require_setImmediate = __commonJS({
 });
 
 // node_modules/fuzzball/lib/utils.js
-var require_utils3 = __commonJS({
+var require_utils4 = __commonJS({
   "node_modules/fuzzball/lib/utils.js"(exports2, module2) {
     module2.exports = function(_uniq, _uniqWith, _partialRight) {
       var module3 = {};
@@ -87728,7 +88201,7 @@ var require_fuzzball = __commonJS({
       if (typeof setImmediate !== "function") {
         require_setImmediate();
       }
-      var utils = require_utils3()(_uniq, _uniqWith, _partialRight);
+      var utils = require_utils4()(_uniq, _uniqWith, _partialRight);
       var validate7 = utils.validate;
       var process_and_sort = utils.process_and_sort;
       var tokenize = utils.tokenize;
@@ -88698,483 +89171,10 @@ var require_country_locale_map = __commonJS({
   }
 });
 
-// node_modules/http-status-codes/build/cjs/legacy.js
-var require_legacy = __commonJS({
-  "node_modules/http-status-codes/build/cjs/legacy.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.USE_PROXY = exports2.UNSUPPORTED_MEDIA_TYPE = exports2.UNPROCESSABLE_ENTITY = exports2.UNAUTHORIZED = exports2.TOO_MANY_REQUESTS = exports2.TEMPORARY_REDIRECT = exports2.SWITCHING_PROTOCOLS = exports2.SERVICE_UNAVAILABLE = exports2.SEE_OTHER = exports2.RESET_CONTENT = exports2.REQUESTED_RANGE_NOT_SATISFIABLE = exports2.REQUEST_URI_TOO_LONG = exports2.REQUEST_TOO_LONG = exports2.REQUEST_TIMEOUT = exports2.REQUEST_HEADER_FIELDS_TOO_LARGE = exports2.PROXY_AUTHENTICATION_REQUIRED = exports2.PROCESSING = exports2.PRECONDITION_REQUIRED = exports2.PRECONDITION_FAILED = exports2.PERMANENT_REDIRECT = exports2.PAYMENT_REQUIRED = exports2.PARTIAL_CONTENT = exports2.OK = exports2.NOT_MODIFIED = exports2.NOT_IMPLEMENTED = exports2.NOT_FOUND = exports2.NOT_ACCEPTABLE = exports2.NON_AUTHORITATIVE_INFORMATION = exports2.NO_CONTENT = exports2.NETWORK_AUTHENTICATION_REQUIRED = exports2.MULTIPLE_CHOICES = exports2.MULTI_STATUS = exports2.MOVED_TEMPORARILY = exports2.MOVED_PERMANENTLY = exports2.METHOD_NOT_ALLOWED = exports2.METHOD_FAILURE = exports2.LOCKED = exports2.LENGTH_REQUIRED = exports2.INTERNAL_SERVER_ERROR = exports2.INSUFFICIENT_STORAGE = exports2.INSUFFICIENT_SPACE_ON_RESOURCE = exports2.IM_A_TEAPOT = exports2.HTTP_VERSION_NOT_SUPPORTED = exports2.GONE = exports2.GATEWAY_TIMEOUT = exports2.FORBIDDEN = exports2.FAILED_DEPENDENCY = exports2.EXPECTATION_FAILED = exports2.CREATED = exports2.CONTINUE = exports2.CONFLICT = exports2.BAD_REQUEST = exports2.BAD_GATEWAY = exports2.ACCEPTED = void 0;
-    exports2.ACCEPTED = 202;
-    exports2.BAD_GATEWAY = 502;
-    exports2.BAD_REQUEST = 400;
-    exports2.CONFLICT = 409;
-    exports2.CONTINUE = 100;
-    exports2.CREATED = 201;
-    exports2.EXPECTATION_FAILED = 417;
-    exports2.FAILED_DEPENDENCY = 424;
-    exports2.FORBIDDEN = 403;
-    exports2.GATEWAY_TIMEOUT = 504;
-    exports2.GONE = 410;
-    exports2.HTTP_VERSION_NOT_SUPPORTED = 505;
-    exports2.IM_A_TEAPOT = 418;
-    exports2.INSUFFICIENT_SPACE_ON_RESOURCE = 419;
-    exports2.INSUFFICIENT_STORAGE = 507;
-    exports2.INTERNAL_SERVER_ERROR = 500;
-    exports2.LENGTH_REQUIRED = 411;
-    exports2.LOCKED = 423;
-    exports2.METHOD_FAILURE = 420;
-    exports2.METHOD_NOT_ALLOWED = 405;
-    exports2.MOVED_PERMANENTLY = 301;
-    exports2.MOVED_TEMPORARILY = 302;
-    exports2.MULTI_STATUS = 207;
-    exports2.MULTIPLE_CHOICES = 300;
-    exports2.NETWORK_AUTHENTICATION_REQUIRED = 511;
-    exports2.NO_CONTENT = 204;
-    exports2.NON_AUTHORITATIVE_INFORMATION = 203;
-    exports2.NOT_ACCEPTABLE = 406;
-    exports2.NOT_FOUND = 404;
-    exports2.NOT_IMPLEMENTED = 501;
-    exports2.NOT_MODIFIED = 304;
-    exports2.OK = 200;
-    exports2.PARTIAL_CONTENT = 206;
-    exports2.PAYMENT_REQUIRED = 402;
-    exports2.PERMANENT_REDIRECT = 308;
-    exports2.PRECONDITION_FAILED = 412;
-    exports2.PRECONDITION_REQUIRED = 428;
-    exports2.PROCESSING = 102;
-    exports2.PROXY_AUTHENTICATION_REQUIRED = 407;
-    exports2.REQUEST_HEADER_FIELDS_TOO_LARGE = 431;
-    exports2.REQUEST_TIMEOUT = 408;
-    exports2.REQUEST_TOO_LONG = 413;
-    exports2.REQUEST_URI_TOO_LONG = 414;
-    exports2.REQUESTED_RANGE_NOT_SATISFIABLE = 416;
-    exports2.RESET_CONTENT = 205;
-    exports2.SEE_OTHER = 303;
-    exports2.SERVICE_UNAVAILABLE = 503;
-    exports2.SWITCHING_PROTOCOLS = 101;
-    exports2.TEMPORARY_REDIRECT = 307;
-    exports2.TOO_MANY_REQUESTS = 429;
-    exports2.UNAUTHORIZED = 401;
-    exports2.UNPROCESSABLE_ENTITY = 422;
-    exports2.UNSUPPORTED_MEDIA_TYPE = 415;
-    exports2.USE_PROXY = 305;
-    exports2.default = {
-      ACCEPTED: exports2.ACCEPTED,
-      BAD_GATEWAY: exports2.BAD_GATEWAY,
-      BAD_REQUEST: exports2.BAD_REQUEST,
-      CONFLICT: exports2.CONFLICT,
-      CONTINUE: exports2.CONTINUE,
-      CREATED: exports2.CREATED,
-      EXPECTATION_FAILED: exports2.EXPECTATION_FAILED,
-      FORBIDDEN: exports2.FORBIDDEN,
-      GATEWAY_TIMEOUT: exports2.GATEWAY_TIMEOUT,
-      GONE: exports2.GONE,
-      HTTP_VERSION_NOT_SUPPORTED: exports2.HTTP_VERSION_NOT_SUPPORTED,
-      IM_A_TEAPOT: exports2.IM_A_TEAPOT,
-      INSUFFICIENT_SPACE_ON_RESOURCE: exports2.INSUFFICIENT_SPACE_ON_RESOURCE,
-      INSUFFICIENT_STORAGE: exports2.INSUFFICIENT_STORAGE,
-      INTERNAL_SERVER_ERROR: exports2.INTERNAL_SERVER_ERROR,
-      LENGTH_REQUIRED: exports2.LENGTH_REQUIRED,
-      LOCKED: exports2.LOCKED,
-      METHOD_FAILURE: exports2.METHOD_FAILURE,
-      METHOD_NOT_ALLOWED: exports2.METHOD_NOT_ALLOWED,
-      MOVED_PERMANENTLY: exports2.MOVED_PERMANENTLY,
-      MOVED_TEMPORARILY: exports2.MOVED_TEMPORARILY,
-      MULTI_STATUS: exports2.MULTI_STATUS,
-      MULTIPLE_CHOICES: exports2.MULTIPLE_CHOICES,
-      NETWORK_AUTHENTICATION_REQUIRED: exports2.NETWORK_AUTHENTICATION_REQUIRED,
-      NO_CONTENT: exports2.NO_CONTENT,
-      NON_AUTHORITATIVE_INFORMATION: exports2.NON_AUTHORITATIVE_INFORMATION,
-      NOT_ACCEPTABLE: exports2.NOT_ACCEPTABLE,
-      NOT_FOUND: exports2.NOT_FOUND,
-      NOT_IMPLEMENTED: exports2.NOT_IMPLEMENTED,
-      NOT_MODIFIED: exports2.NOT_MODIFIED,
-      OK: exports2.OK,
-      PARTIAL_CONTENT: exports2.PARTIAL_CONTENT,
-      PAYMENT_REQUIRED: exports2.PAYMENT_REQUIRED,
-      PERMANENT_REDIRECT: exports2.PERMANENT_REDIRECT,
-      PRECONDITION_FAILED: exports2.PRECONDITION_FAILED,
-      PRECONDITION_REQUIRED: exports2.PRECONDITION_REQUIRED,
-      PROCESSING: exports2.PROCESSING,
-      PROXY_AUTHENTICATION_REQUIRED: exports2.PROXY_AUTHENTICATION_REQUIRED,
-      REQUEST_HEADER_FIELDS_TOO_LARGE: exports2.REQUEST_HEADER_FIELDS_TOO_LARGE,
-      REQUEST_TIMEOUT: exports2.REQUEST_TIMEOUT,
-      REQUEST_TOO_LONG: exports2.REQUEST_TOO_LONG,
-      REQUEST_URI_TOO_LONG: exports2.REQUEST_URI_TOO_LONG,
-      REQUESTED_RANGE_NOT_SATISFIABLE: exports2.REQUESTED_RANGE_NOT_SATISFIABLE,
-      RESET_CONTENT: exports2.RESET_CONTENT,
-      SEE_OTHER: exports2.SEE_OTHER,
-      SERVICE_UNAVAILABLE: exports2.SERVICE_UNAVAILABLE,
-      SWITCHING_PROTOCOLS: exports2.SWITCHING_PROTOCOLS,
-      TEMPORARY_REDIRECT: exports2.TEMPORARY_REDIRECT,
-      TOO_MANY_REQUESTS: exports2.TOO_MANY_REQUESTS,
-      UNAUTHORIZED: exports2.UNAUTHORIZED,
-      UNPROCESSABLE_ENTITY: exports2.UNPROCESSABLE_ENTITY,
-      UNSUPPORTED_MEDIA_TYPE: exports2.UNSUPPORTED_MEDIA_TYPE,
-      USE_PROXY: exports2.USE_PROXY
-    };
-  }
-});
-
-// node_modules/http-status-codes/build/cjs/utils.js
-var require_utils4 = __commonJS({
-  "node_modules/http-status-codes/build/cjs/utils.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.reasonPhraseToStatusCode = exports2.statusCodeToReasonPhrase = void 0;
-    exports2.statusCodeToReasonPhrase = {
-      "202": "Accepted",
-      "502": "Bad Gateway",
-      "400": "Bad Request",
-      "409": "Conflict",
-      "100": "Continue",
-      "201": "Created",
-      "417": "Expectation Failed",
-      "424": "Failed Dependency",
-      "403": "Forbidden",
-      "504": "Gateway Timeout",
-      "410": "Gone",
-      "505": "HTTP Version Not Supported",
-      "418": "I'm a teapot",
-      "419": "Insufficient Space on Resource",
-      "507": "Insufficient Storage",
-      "500": "Internal Server Error",
-      "411": "Length Required",
-      "423": "Locked",
-      "420": "Method Failure",
-      "405": "Method Not Allowed",
-      "301": "Moved Permanently",
-      "302": "Moved Temporarily",
-      "207": "Multi-Status",
-      "300": "Multiple Choices",
-      "511": "Network Authentication Required",
-      "204": "No Content",
-      "203": "Non Authoritative Information",
-      "406": "Not Acceptable",
-      "404": "Not Found",
-      "501": "Not Implemented",
-      "304": "Not Modified",
-      "200": "OK",
-      "206": "Partial Content",
-      "402": "Payment Required",
-      "308": "Permanent Redirect",
-      "412": "Precondition Failed",
-      "428": "Precondition Required",
-      "102": "Processing",
-      "103": "Early Hints",
-      "426": "Upgrade Required",
-      "407": "Proxy Authentication Required",
-      "431": "Request Header Fields Too Large",
-      "408": "Request Timeout",
-      "413": "Request Entity Too Large",
-      "414": "Request-URI Too Long",
-      "416": "Requested Range Not Satisfiable",
-      "205": "Reset Content",
-      "303": "See Other",
-      "503": "Service Unavailable",
-      "101": "Switching Protocols",
-      "307": "Temporary Redirect",
-      "429": "Too Many Requests",
-      "401": "Unauthorized",
-      "451": "Unavailable For Legal Reasons",
-      "422": "Unprocessable Entity",
-      "415": "Unsupported Media Type",
-      "305": "Use Proxy",
-      "421": "Misdirected Request"
-    };
-    exports2.reasonPhraseToStatusCode = {
-      "Accepted": 202,
-      "Bad Gateway": 502,
-      "Bad Request": 400,
-      "Conflict": 409,
-      "Continue": 100,
-      "Created": 201,
-      "Expectation Failed": 417,
-      "Failed Dependency": 424,
-      "Forbidden": 403,
-      "Gateway Timeout": 504,
-      "Gone": 410,
-      "HTTP Version Not Supported": 505,
-      "I'm a teapot": 418,
-      "Insufficient Space on Resource": 419,
-      "Insufficient Storage": 507,
-      "Internal Server Error": 500,
-      "Length Required": 411,
-      "Locked": 423,
-      "Method Failure": 420,
-      "Method Not Allowed": 405,
-      "Moved Permanently": 301,
-      "Moved Temporarily": 302,
-      "Multi-Status": 207,
-      "Multiple Choices": 300,
-      "Network Authentication Required": 511,
-      "No Content": 204,
-      "Non Authoritative Information": 203,
-      "Not Acceptable": 406,
-      "Not Found": 404,
-      "Not Implemented": 501,
-      "Not Modified": 304,
-      "OK": 200,
-      "Partial Content": 206,
-      "Payment Required": 402,
-      "Permanent Redirect": 308,
-      "Precondition Failed": 412,
-      "Precondition Required": 428,
-      "Processing": 102,
-      "Early Hints": 103,
-      "Upgrade Required": 426,
-      "Proxy Authentication Required": 407,
-      "Request Header Fields Too Large": 431,
-      "Request Timeout": 408,
-      "Request Entity Too Large": 413,
-      "Request-URI Too Long": 414,
-      "Requested Range Not Satisfiable": 416,
-      "Reset Content": 205,
-      "See Other": 303,
-      "Service Unavailable": 503,
-      "Switching Protocols": 101,
-      "Temporary Redirect": 307,
-      "Too Many Requests": 429,
-      "Unauthorized": 401,
-      "Unavailable For Legal Reasons": 451,
-      "Unprocessable Entity": 422,
-      "Unsupported Media Type": 415,
-      "Use Proxy": 305,
-      "Misdirected Request": 421
-    };
-  }
-});
-
-// node_modules/http-status-codes/build/cjs/utils-functions.js
-var require_utils_functions = __commonJS({
-  "node_modules/http-status-codes/build/cjs/utils-functions.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.getStatusText = exports2.getStatusCode = exports2.getReasonPhrase = void 0;
-    var utils_1 = require_utils4();
-    function getReasonPhrase(statusCode) {
-      var result = utils_1.statusCodeToReasonPhrase[statusCode.toString()];
-      if (!result) {
-        throw new Error("Status code does not exist: " + statusCode);
-      }
-      return result;
-    }
-    exports2.getReasonPhrase = getReasonPhrase;
-    function getStatusCode(reasonPhrase) {
-      var result = utils_1.reasonPhraseToStatusCode[reasonPhrase];
-      if (!result) {
-        throw new Error("Reason phrase does not exist: " + reasonPhrase);
-      }
-      return result;
-    }
-    exports2.getStatusCode = getStatusCode;
-    exports2.getStatusText = getReasonPhrase;
-  }
-});
-
-// node_modules/http-status-codes/build/cjs/status-codes.js
-var require_status_codes = __commonJS({
-  "node_modules/http-status-codes/build/cjs/status-codes.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.StatusCodes = void 0;
-    var StatusCodes4;
-    (function(StatusCodes5) {
-      StatusCodes5[StatusCodes5["CONTINUE"] = 100] = "CONTINUE";
-      StatusCodes5[StatusCodes5["SWITCHING_PROTOCOLS"] = 101] = "SWITCHING_PROTOCOLS";
-      StatusCodes5[StatusCodes5["PROCESSING"] = 102] = "PROCESSING";
-      StatusCodes5[StatusCodes5["EARLY_HINTS"] = 103] = "EARLY_HINTS";
-      StatusCodes5[StatusCodes5["OK"] = 200] = "OK";
-      StatusCodes5[StatusCodes5["CREATED"] = 201] = "CREATED";
-      StatusCodes5[StatusCodes5["ACCEPTED"] = 202] = "ACCEPTED";
-      StatusCodes5[StatusCodes5["NON_AUTHORITATIVE_INFORMATION"] = 203] = "NON_AUTHORITATIVE_INFORMATION";
-      StatusCodes5[StatusCodes5["NO_CONTENT"] = 204] = "NO_CONTENT";
-      StatusCodes5[StatusCodes5["RESET_CONTENT"] = 205] = "RESET_CONTENT";
-      StatusCodes5[StatusCodes5["PARTIAL_CONTENT"] = 206] = "PARTIAL_CONTENT";
-      StatusCodes5[StatusCodes5["MULTI_STATUS"] = 207] = "MULTI_STATUS";
-      StatusCodes5[StatusCodes5["MULTIPLE_CHOICES"] = 300] = "MULTIPLE_CHOICES";
-      StatusCodes5[StatusCodes5["MOVED_PERMANENTLY"] = 301] = "MOVED_PERMANENTLY";
-      StatusCodes5[StatusCodes5["MOVED_TEMPORARILY"] = 302] = "MOVED_TEMPORARILY";
-      StatusCodes5[StatusCodes5["SEE_OTHER"] = 303] = "SEE_OTHER";
-      StatusCodes5[StatusCodes5["NOT_MODIFIED"] = 304] = "NOT_MODIFIED";
-      StatusCodes5[StatusCodes5["USE_PROXY"] = 305] = "USE_PROXY";
-      StatusCodes5[StatusCodes5["TEMPORARY_REDIRECT"] = 307] = "TEMPORARY_REDIRECT";
-      StatusCodes5[StatusCodes5["PERMANENT_REDIRECT"] = 308] = "PERMANENT_REDIRECT";
-      StatusCodes5[StatusCodes5["BAD_REQUEST"] = 400] = "BAD_REQUEST";
-      StatusCodes5[StatusCodes5["UNAUTHORIZED"] = 401] = "UNAUTHORIZED";
-      StatusCodes5[StatusCodes5["PAYMENT_REQUIRED"] = 402] = "PAYMENT_REQUIRED";
-      StatusCodes5[StatusCodes5["FORBIDDEN"] = 403] = "FORBIDDEN";
-      StatusCodes5[StatusCodes5["NOT_FOUND"] = 404] = "NOT_FOUND";
-      StatusCodes5[StatusCodes5["METHOD_NOT_ALLOWED"] = 405] = "METHOD_NOT_ALLOWED";
-      StatusCodes5[StatusCodes5["NOT_ACCEPTABLE"] = 406] = "NOT_ACCEPTABLE";
-      StatusCodes5[StatusCodes5["PROXY_AUTHENTICATION_REQUIRED"] = 407] = "PROXY_AUTHENTICATION_REQUIRED";
-      StatusCodes5[StatusCodes5["REQUEST_TIMEOUT"] = 408] = "REQUEST_TIMEOUT";
-      StatusCodes5[StatusCodes5["CONFLICT"] = 409] = "CONFLICT";
-      StatusCodes5[StatusCodes5["GONE"] = 410] = "GONE";
-      StatusCodes5[StatusCodes5["LENGTH_REQUIRED"] = 411] = "LENGTH_REQUIRED";
-      StatusCodes5[StatusCodes5["PRECONDITION_FAILED"] = 412] = "PRECONDITION_FAILED";
-      StatusCodes5[StatusCodes5["REQUEST_TOO_LONG"] = 413] = "REQUEST_TOO_LONG";
-      StatusCodes5[StatusCodes5["REQUEST_URI_TOO_LONG"] = 414] = "REQUEST_URI_TOO_LONG";
-      StatusCodes5[StatusCodes5["UNSUPPORTED_MEDIA_TYPE"] = 415] = "UNSUPPORTED_MEDIA_TYPE";
-      StatusCodes5[StatusCodes5["REQUESTED_RANGE_NOT_SATISFIABLE"] = 416] = "REQUESTED_RANGE_NOT_SATISFIABLE";
-      StatusCodes5[StatusCodes5["EXPECTATION_FAILED"] = 417] = "EXPECTATION_FAILED";
-      StatusCodes5[StatusCodes5["IM_A_TEAPOT"] = 418] = "IM_A_TEAPOT";
-      StatusCodes5[StatusCodes5["INSUFFICIENT_SPACE_ON_RESOURCE"] = 419] = "INSUFFICIENT_SPACE_ON_RESOURCE";
-      StatusCodes5[StatusCodes5["METHOD_FAILURE"] = 420] = "METHOD_FAILURE";
-      StatusCodes5[StatusCodes5["MISDIRECTED_REQUEST"] = 421] = "MISDIRECTED_REQUEST";
-      StatusCodes5[StatusCodes5["UNPROCESSABLE_ENTITY"] = 422] = "UNPROCESSABLE_ENTITY";
-      StatusCodes5[StatusCodes5["LOCKED"] = 423] = "LOCKED";
-      StatusCodes5[StatusCodes5["FAILED_DEPENDENCY"] = 424] = "FAILED_DEPENDENCY";
-      StatusCodes5[StatusCodes5["UPGRADE_REQUIRED"] = 426] = "UPGRADE_REQUIRED";
-      StatusCodes5[StatusCodes5["PRECONDITION_REQUIRED"] = 428] = "PRECONDITION_REQUIRED";
-      StatusCodes5[StatusCodes5["TOO_MANY_REQUESTS"] = 429] = "TOO_MANY_REQUESTS";
-      StatusCodes5[StatusCodes5["REQUEST_HEADER_FIELDS_TOO_LARGE"] = 431] = "REQUEST_HEADER_FIELDS_TOO_LARGE";
-      StatusCodes5[StatusCodes5["UNAVAILABLE_FOR_LEGAL_REASONS"] = 451] = "UNAVAILABLE_FOR_LEGAL_REASONS";
-      StatusCodes5[StatusCodes5["INTERNAL_SERVER_ERROR"] = 500] = "INTERNAL_SERVER_ERROR";
-      StatusCodes5[StatusCodes5["NOT_IMPLEMENTED"] = 501] = "NOT_IMPLEMENTED";
-      StatusCodes5[StatusCodes5["BAD_GATEWAY"] = 502] = "BAD_GATEWAY";
-      StatusCodes5[StatusCodes5["SERVICE_UNAVAILABLE"] = 503] = "SERVICE_UNAVAILABLE";
-      StatusCodes5[StatusCodes5["GATEWAY_TIMEOUT"] = 504] = "GATEWAY_TIMEOUT";
-      StatusCodes5[StatusCodes5["HTTP_VERSION_NOT_SUPPORTED"] = 505] = "HTTP_VERSION_NOT_SUPPORTED";
-      StatusCodes5[StatusCodes5["INSUFFICIENT_STORAGE"] = 507] = "INSUFFICIENT_STORAGE";
-      StatusCodes5[StatusCodes5["NETWORK_AUTHENTICATION_REQUIRED"] = 511] = "NETWORK_AUTHENTICATION_REQUIRED";
-    })(StatusCodes4 = exports2.StatusCodes || (exports2.StatusCodes = {}));
-  }
-});
-
-// node_modules/http-status-codes/build/cjs/reason-phrases.js
-var require_reason_phrases = __commonJS({
-  "node_modules/http-status-codes/build/cjs/reason-phrases.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.ReasonPhrases = void 0;
-    var ReasonPhrases;
-    (function(ReasonPhrases2) {
-      ReasonPhrases2["ACCEPTED"] = "Accepted";
-      ReasonPhrases2["BAD_GATEWAY"] = "Bad Gateway";
-      ReasonPhrases2["BAD_REQUEST"] = "Bad Request";
-      ReasonPhrases2["CONFLICT"] = "Conflict";
-      ReasonPhrases2["CONTINUE"] = "Continue";
-      ReasonPhrases2["CREATED"] = "Created";
-      ReasonPhrases2["EXPECTATION_FAILED"] = "Expectation Failed";
-      ReasonPhrases2["FAILED_DEPENDENCY"] = "Failed Dependency";
-      ReasonPhrases2["FORBIDDEN"] = "Forbidden";
-      ReasonPhrases2["GATEWAY_TIMEOUT"] = "Gateway Timeout";
-      ReasonPhrases2["GONE"] = "Gone";
-      ReasonPhrases2["HTTP_VERSION_NOT_SUPPORTED"] = "HTTP Version Not Supported";
-      ReasonPhrases2["IM_A_TEAPOT"] = "I'm a teapot";
-      ReasonPhrases2["INSUFFICIENT_SPACE_ON_RESOURCE"] = "Insufficient Space on Resource";
-      ReasonPhrases2["INSUFFICIENT_STORAGE"] = "Insufficient Storage";
-      ReasonPhrases2["INTERNAL_SERVER_ERROR"] = "Internal Server Error";
-      ReasonPhrases2["LENGTH_REQUIRED"] = "Length Required";
-      ReasonPhrases2["LOCKED"] = "Locked";
-      ReasonPhrases2["METHOD_FAILURE"] = "Method Failure";
-      ReasonPhrases2["METHOD_NOT_ALLOWED"] = "Method Not Allowed";
-      ReasonPhrases2["MOVED_PERMANENTLY"] = "Moved Permanently";
-      ReasonPhrases2["MOVED_TEMPORARILY"] = "Moved Temporarily";
-      ReasonPhrases2["MULTI_STATUS"] = "Multi-Status";
-      ReasonPhrases2["MULTIPLE_CHOICES"] = "Multiple Choices";
-      ReasonPhrases2["NETWORK_AUTHENTICATION_REQUIRED"] = "Network Authentication Required";
-      ReasonPhrases2["NO_CONTENT"] = "No Content";
-      ReasonPhrases2["NON_AUTHORITATIVE_INFORMATION"] = "Non Authoritative Information";
-      ReasonPhrases2["NOT_ACCEPTABLE"] = "Not Acceptable";
-      ReasonPhrases2["NOT_FOUND"] = "Not Found";
-      ReasonPhrases2["NOT_IMPLEMENTED"] = "Not Implemented";
-      ReasonPhrases2["NOT_MODIFIED"] = "Not Modified";
-      ReasonPhrases2["OK"] = "OK";
-      ReasonPhrases2["PARTIAL_CONTENT"] = "Partial Content";
-      ReasonPhrases2["PAYMENT_REQUIRED"] = "Payment Required";
-      ReasonPhrases2["PERMANENT_REDIRECT"] = "Permanent Redirect";
-      ReasonPhrases2["PRECONDITION_FAILED"] = "Precondition Failed";
-      ReasonPhrases2["PRECONDITION_REQUIRED"] = "Precondition Required";
-      ReasonPhrases2["PROCESSING"] = "Processing";
-      ReasonPhrases2["EARLY_HINTS"] = "Early Hints";
-      ReasonPhrases2["UPGRADE_REQUIRED"] = "Upgrade Required";
-      ReasonPhrases2["PROXY_AUTHENTICATION_REQUIRED"] = "Proxy Authentication Required";
-      ReasonPhrases2["REQUEST_HEADER_FIELDS_TOO_LARGE"] = "Request Header Fields Too Large";
-      ReasonPhrases2["REQUEST_TIMEOUT"] = "Request Timeout";
-      ReasonPhrases2["REQUEST_TOO_LONG"] = "Request Entity Too Large";
-      ReasonPhrases2["REQUEST_URI_TOO_LONG"] = "Request-URI Too Long";
-      ReasonPhrases2["REQUESTED_RANGE_NOT_SATISFIABLE"] = "Requested Range Not Satisfiable";
-      ReasonPhrases2["RESET_CONTENT"] = "Reset Content";
-      ReasonPhrases2["SEE_OTHER"] = "See Other";
-      ReasonPhrases2["SERVICE_UNAVAILABLE"] = "Service Unavailable";
-      ReasonPhrases2["SWITCHING_PROTOCOLS"] = "Switching Protocols";
-      ReasonPhrases2["TEMPORARY_REDIRECT"] = "Temporary Redirect";
-      ReasonPhrases2["TOO_MANY_REQUESTS"] = "Too Many Requests";
-      ReasonPhrases2["UNAUTHORIZED"] = "Unauthorized";
-      ReasonPhrases2["UNAVAILABLE_FOR_LEGAL_REASONS"] = "Unavailable For Legal Reasons";
-      ReasonPhrases2["UNPROCESSABLE_ENTITY"] = "Unprocessable Entity";
-      ReasonPhrases2["UNSUPPORTED_MEDIA_TYPE"] = "Unsupported Media Type";
-      ReasonPhrases2["USE_PROXY"] = "Use Proxy";
-      ReasonPhrases2["MISDIRECTED_REQUEST"] = "Misdirected Request";
-    })(ReasonPhrases = exports2.ReasonPhrases || (exports2.ReasonPhrases = {}));
-  }
-});
-
-// node_modules/http-status-codes/build/cjs/index.js
-var require_cjs = __commonJS({
-  "node_modules/http-status-codes/build/cjs/index.js"(exports2) {
-    "use strict";
-    var __assign = exports2 && exports2.__assign || function() {
-      __assign = Object.assign || function(t) {
-        for (var s, i = 1, n3 = arguments.length; i < n3; i++) {
-          s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
-        }
-        return t;
-      };
-      return __assign.apply(this, arguments);
-    };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      Object.defineProperty(o, k2, { enumerable: true, get: function() {
-        return m[k];
-      } });
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !exports3.hasOwnProperty(p)) __createBinding(exports3, m, p);
-    };
-    var __importDefault = exports2 && exports2.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    var legacy_1 = __importDefault(require_legacy());
-    var utils_functions_1 = require_utils_functions();
-    var utils_functions_2 = require_utils_functions();
-    Object.defineProperty(exports2, "getStatusCode", { enumerable: true, get: function() {
-      return utils_functions_2.getStatusCode;
-    } });
-    Object.defineProperty(exports2, "getReasonPhrase", { enumerable: true, get: function() {
-      return utils_functions_2.getReasonPhrase;
-    } });
-    Object.defineProperty(exports2, "getStatusText", { enumerable: true, get: function() {
-      return utils_functions_2.getStatusText;
-    } });
-    var status_codes_1 = require_status_codes();
-    Object.defineProperty(exports2, "StatusCodes", { enumerable: true, get: function() {
-      return status_codes_1.StatusCodes;
-    } });
-    var reason_phrases_1 = require_reason_phrases();
-    Object.defineProperty(exports2, "ReasonPhrases", { enumerable: true, get: function() {
-      return reason_phrases_1.ReasonPhrases;
-    } });
-    __exportStar(require_legacy(), exports2);
-    exports2.default = __assign(__assign({}, legacy_1.default), {
-      getStatusCode: utils_functions_1.getStatusCode,
-      getStatusText: utils_functions_1.getStatusText
-    });
-  }
-});
-
 // src/server.ts
 var import_node_assert = __toESM(require("node:assert"));
 var import_dotenv = __toESM(require_main());
-var import_express9 = __toESM(require_express2());
+var import_express8 = __toESM(require_express2());
 
 // node_modules/axios/lib/helpers/bind.js
 function bind(fn, thisArg) {
@@ -93352,8 +93352,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.25";
-  BUILD = "44";
+  VERSION3 = "1.0.26";
+  BUILD = "45";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -107953,6 +107953,20 @@ init_testing();
 init_external2();
 init_external2();
 
+// src/clients/tmdb/tmdb.client.ts
+var import_http_status_codes = __toESM(require_cjs());
+
+// src/errors/not-found.error.ts
+var NotFoundError2 = class _NotFoundError extends Error {
+  static {
+    this.NAME = "NotFoundError";
+  }
+  constructor(message) {
+    super(message);
+    this.name = _NotFoundError.NAME;
+  }
+};
+
 // src/clients/tmdb/models/watch-provider.model.ts
 var TmdbWatchProvider = class {
   constructor(obj) {
@@ -108350,8 +108364,6 @@ var WatchProviderListResponse = class {
 
 // src/clients/tmdb/tmdb.client.ts
 var API_URL = "https://api.themoviedb.org/3";
-var IMAGE_URL = "https://image.tmdb.org/t/p";
-var POSTER_SIZE = "w600_and_h900_bestv2";
 async function getCountries() {
   return (await get("/configuration/countries") ?? []).map((i) => new TmdbCountry(i));
 }
@@ -108394,26 +108406,22 @@ async function getWatchProviderList(watchRegion, language) {
     await get("/watch/providers/movie", { watch_region: watchRegion, language })
   );
 }
-async function getPosterImage(posterPath) {
-  const path4 = posterPath.startsWith("/") ? posterPath : `/${posterPath}`;
-  const response = await axios_default.get(
-    `${IMAGE_URL}/${POSTER_SIZE}${path4}`,
-    { responseType: "arraybuffer", headers: { Accept: "image/*" } }
-  );
-  return {
-    data: Buffer.from(response.data),
-    contentType: String(response.headers["content-type"] ?? "image/jpeg")
-  };
-}
 async function get(path4, params = {}) {
-  const response = await axios_default.get(`${API_URL}${path4}`, {
-    params,
-    headers: {
-      Authorization: `Bearer ${TMDB_ACCESS_TOKEN}`,
-      Accept: "application/json"
+  try {
+    const response = await axios_default.get(`${API_URL}${path4}`, {
+      params,
+      headers: {
+        Authorization: `Bearer ${TMDB_ACCESS_TOKEN}`,
+        Accept: "application/json"
+      }
+    });
+    return response.data;
+  } catch (error48) {
+    if (isAxiosError2(error48) && error48.response?.status === import_http_status_codes.StatusCodes.NOT_FOUND) {
+      throw new NotFoundError2(`TMDB ${path4} not found`);
     }
-  });
-  return response.data;
+    throw error48;
+  }
 }
 
 // src/services/search.service.ts
@@ -108936,16 +108944,20 @@ function cors() {
 }
 
 // src/middlewares/error-handler.middleware.ts
-var import_http_status_codes = __toESM(require_cjs());
+var import_http_status_codes2 = __toESM(require_cjs());
 function errorHandler(err, req, res, next) {
   switch (err.name) {
     case ValidationError.NAME: {
-      res.status(import_http_status_codes.StatusCodes.BAD_REQUEST).send(err.message);
+      res.status(import_http_status_codes2.StatusCodes.BAD_REQUEST).send(err.message);
+      break;
+    }
+    case NotFoundError2.NAME: {
+      res.status(import_http_status_codes2.StatusCodes.NOT_FOUND).send(err.message);
       break;
     }
     default: {
       console.error(err.stack);
-      res.status(import_http_status_codes.StatusCodes.INTERNAL_SERVER_ERROR).send();
+      res.status(import_http_status_codes2.StatusCodes.INTERNAL_SERVER_ERROR).send();
     }
   }
 }
@@ -109053,15 +109065,15 @@ router.post(
 
 // src/routes/health.routes.ts
 var import_express2 = __toESM(require_express2());
-var import_http_status_codes2 = __toESM(require_cjs());
+var import_http_status_codes3 = __toESM(require_cjs());
 var router2 = (0, import_express2.Router)();
 router2.get("/is-alive", (req, res) => {
-  res.status(import_http_status_codes2.StatusCodes.OK).send("I'm alive!");
+  res.status(import_http_status_codes3.StatusCodes.OK).send("I'm alive!");
 });
 
 // src/routes/locale.routes.ts
 var import_express3 = __toESM(require_express2());
-var import_http_status_codes3 = __toESM(require_cjs());
+var import_http_status_codes4 = __toESM(require_cjs());
 
 // src/clients/ip-api/ip-api.client.ts
 async function getIpLocation(ip) {
@@ -109101,7 +109113,7 @@ router3.get(
   asyncHandler(async (req, res) => {
     const ip = MOCK_CLIENT_IP ?? req.ip;
     if (ip === void 0) {
-      res.sendStatus(import_http_status_codes3.StatusCodes.INTERNAL_SERVER_ERROR);
+      res.sendStatus(import_http_status_codes4.StatusCodes.INTERNAL_SERVER_ERROR);
       return;
     }
     res.json(await detectLocale(ip));
@@ -109253,6 +109265,8 @@ var DiscoverMovieParams = class {
 // src/mappers/discover-movie-params.mapper.ts
 var AND_SEPARATOR = ",";
 var OR_SEPARATOR = "|";
+var MIN_RELEASE_YEAR = 1900;
+var MAX_RUNTIME = 300;
 var FULL_VOTE_AVERAGE_RANGE = [0, 10];
 var MIN_VOTE_COUNT = 50;
 var COUNTRY_CODE_PATTERN = /^[A-Z]{2}$/;
@@ -109266,13 +109280,21 @@ function toDiscoverMovieParams(filters, locale, countryCodes2 = []) {
   }
   const releaseYearRange = toRange(filters.releaseYearRange);
   if (releaseYearRange !== void 0) {
-    params.primaryReleaseDateGte = `${releaseYearRange[0]}-01-01`;
-    params.primaryReleaseDateLte = `${releaseYearRange[1]}-12-31`;
+    if (releaseYearRange[0] > MIN_RELEASE_YEAR) {
+      params.primaryReleaseDateGte = `${releaseYearRange[0]}-01-01`;
+    }
+    if (releaseYearRange[1] < (/* @__PURE__ */ new Date()).getFullYear()) {
+      params.primaryReleaseDateLte = `${releaseYearRange[1]}-12-31`;
+    }
   }
   const runtimeRange = toRange(filters.runtimeRange);
   if (runtimeRange !== void 0) {
-    params.withRuntimeGte = runtimeRange[0];
-    params.withRuntimeLte = runtimeRange[1];
+    if (runtimeRange[0] > 0) {
+      params.withRuntimeGte = runtimeRange[0];
+    }
+    if (runtimeRange[1] < MAX_RUNTIME) {
+      params.withRuntimeLte = runtimeRange[1];
+    }
   }
   params.withGenres = joinIds(filters.genres, filters.genresMatchAll);
   params.withoutGenres = joinIds(filters.excludedGenres, false);
@@ -109503,23 +109525,11 @@ router5.get(
   })
 );
 
-// src/routes/poster.routes.ts
+// src/routes/search.routes.ts
 var import_express6 = __toESM(require_express2());
+var DEPARTMENTS = ["Acting", "Directing"];
 var router6 = (0, import_express6.Router)();
 router6.get(
-  "/",
-  asyncHandler(async (req, res) => {
-    const posterPath = parseRequiredString(req.query.path, "path");
-    const image = await getPosterImage(posterPath);
-    res.json(`data:${image.contentType};base64,${image.data.toString("base64")}`);
-  })
-);
-
-// src/routes/search.routes.ts
-var import_express7 = __toESM(require_express2());
-var DEPARTMENTS = ["Acting", "Directing"];
-var router7 = (0, import_express7.Router)();
-router7.get(
   "/person",
   asyncHandler(async (req, res) => {
     const department = req.query.department;
@@ -109536,7 +109546,7 @@ router7.get(
     );
   })
 );
-router7.get(
+router6.get(
   "/keyword",
   asyncHandler(async (req, res) => {
     res.json(
@@ -109549,9 +109559,9 @@ router7.get(
 );
 
 // src/routes/watch-provider.routes.ts
-var import_express8 = __toESM(require_express2());
-var router8 = (0, import_express8.Router)();
-router8.get(
+var import_express7 = __toESM(require_express2());
+var router7 = (0, import_express7.Router)();
+router7.get(
   "/",
   asyncHandler(async (req, res) => {
     res.json(await listWatchProviders(getRequestLocale(req)));
@@ -111862,18 +111872,17 @@ init2();
 init3();
 console.log(banner(`v.${VERSION3} (build ${BUILD})`));
 console.log(`--> ${ENV.toUpperCase()}`);
-var app = (0, import_express9.default)();
+var app = (0, import_express8.default)();
 if (ENV === "prod") {
   app.enable("trust proxy");
 }
-app.use(import_express9.default.json());
+app.use(import_express8.default.json());
 app.use(cors());
 app.use("/locale", router3);
 app.use("/movie", router4);
-app.use("/search", router7);
+app.use("/search", router6);
 app.use("/person", router5);
-app.use("/watch-providers", router8);
-app.use("/poster", router6);
+app.use("/watch-providers", router7);
 app.use("/ai-search", router);
 app.use("/utils", router2);
 app.use(errorHandler);

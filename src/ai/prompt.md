@@ -1,4 +1,4 @@
-#### prompt_version_2.9
+#### prompt_version_2.10
 
 **REQUEST_ID:** REQUEST_ID_HERE
 
@@ -81,8 +81,8 @@ interface NamedId<T> {
 
 export interface MovieFilters {
   watchProviders: NamedId<number>[]; // Streaming services the movie must be on (ids from list_watch_providers). Default [].
-  releaseYearRange: [number, number]; // Release year range (min: 1900, max: current year). Default [1900, currentYear].
-  runtimeRange: [number, number]; // Runtime range in minutes. Default [0, 300].
+  releaseYearRange: [number, number]; // Release year range (min: 1900, max: current year). 1900 as start also means any earlier year. Default [1900, currentYear].
+  runtimeRange: [number, number]; // Runtime range in minutes (min: 0, max: 300). 300 as end also means any longer runtime. Default [0, 300].
   genres: NamedId<number>[]; // Genres (ids from GenreEnum). Default [].
   genresMatchAll: boolean; // If true, the movie must have ALL the genres (AND); if false, at least one (OR). Default false.
   excludedGenres: NamedId<number>[]; // Genres the movie must NOT have (ids from GenreEnum), e.g. "no horror", "anything but animation". Never also in genres. Default [].
