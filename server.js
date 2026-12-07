@@ -93352,8 +93352,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.24";
-  BUILD = "43";
+  VERSION3 = "1.0.25";
+  BUILD = "44";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -108045,6 +108045,8 @@ var TmdbMovieDetails = class {
     this.budget = 0;
     this.genres = [];
     this.id = 0;
+    /** ISO 3166-1 alpha-2. A co-production has more than one. */
+    this.originCountry = [];
     this.popularity = 0;
     this.productionCompanies = [];
     /** The countries where the movie was produced (≠ origin country). */
@@ -108067,6 +108069,7 @@ var TmdbMovieDetails = class {
       this.homepage = obj.homepage;
       this.id = obj.id ?? this.id;
       this.imdbId = obj.imdb_id;
+      this.originCountry = obj.origin_country ?? [];
       this.originalLanguage = obj.original_language;
       this.originalTitle = obj.original_title;
       this.overview = obj.overview;
@@ -108320,6 +108323,21 @@ var SearchPersonResponse = class {
   }
 };
 
+// src/clients/tmdb/models/tmdb-country.model.ts
+var TmdbCountry = class {
+  constructor(obj) {
+    /** ISO 3166-1 alpha-2. */
+    this.iso31661 = "";
+    this.englishName = "";
+    this.nativeName = "";
+    if (obj != null) {
+      this.iso31661 = obj.iso_3166_1 ?? this.iso31661;
+      this.englishName = obj.english_name ?? this.englishName;
+      this.nativeName = obj.native_name ?? this.nativeName;
+    }
+  }
+};
+
 // src/clients/tmdb/models/watch-provider-list.response.ts
 var WatchProviderListResponse = class {
   constructor(obj) {
@@ -108334,6 +108352,9 @@ var WatchProviderListResponse = class {
 var API_URL = "https://api.themoviedb.org/3";
 var IMAGE_URL = "https://image.tmdb.org/t/p";
 var POSTER_SIZE = "w600_and_h900_bestv2";
+async function getCountries() {
+  return (await get("/configuration/countries") ?? []).map((i) => new TmdbCountry(i));
+}
 async function discoverMovie(params) {
   return new DiscoverMovieResponse(await get("/discover/movie", params.toTmdbParams()));
 }
@@ -109234,7 +109255,8 @@ var AND_SEPARATOR = ",";
 var OR_SEPARATOR = "|";
 var FULL_VOTE_AVERAGE_RANGE = [0, 10];
 var MIN_VOTE_COUNT = 50;
-function toDiscoverMovieParams(filters, locale) {
+var COUNTRY_CODE_PATTERN = /^[A-Z]{2}$/;
+function toDiscoverMovieParams(filters, locale, countryCodes2 = []) {
   const params = new DiscoverMovieParams();
   params.language = locale.language;
   const watchProviderIds = toIds(filters.watchProviders);
@@ -109260,8 +109282,11 @@ function toDiscoverMovieParams(filters, locale) {
   if (directorId !== void 0) {
     params.withCrew = directorId.toString();
   }
+  const excludedOriginCountries = toCountryCodes(filters.excludedOriginCountries);
   if (typeof filters.originCountry?.id === "string") {
     params.withOriginCountry = filters.originCountry.id;
+  } else if (excludedOriginCountries.length > 0 && countryCodes2.length > 0) {
+    params.withOriginCountry = countryCodes2.filter((code) => !excludedOriginCountries.includes(code)).join(OR_SEPARATOR);
   }
   const voteAverageRange = toRange(filters.voteAverageRange);
   if (voteAverageRange !== void 0 && (voteAverageRange[0] > FULL_VOTE_AVERAGE_RANGE[0] || voteAverageRange[1] < FULL_VOTE_AVERAGE_RANGE[1])) {
@@ -109276,6 +109301,12 @@ function toIds(items) {
     return [];
   }
   return items.map((i) => Number(i?.id)).filter((id) => Number.isInteger(id));
+}
+function toCountryCodes(items) {
+  if (!Array.isArray(items)) {
+    return [];
+  }
+  return items.map((i) => i?.id).filter((id) => typeof id === "string" && COUNTRY_CODE_PATTERN.test(id));
 }
 function joinIds(items, matchAll2) {
   const ids = toIds(items);
@@ -109309,8 +109340,16 @@ var MAX_DISCOVER_PAGE = 500;
 var MAX_ROLL_PAGES = 16;
 var MAX_ROLL_CANDIDATES = 16;
 var ROLL_MONETIZATION_TYPES = ["flatrate", "free", "ads"];
+var countryCodes;
 async function rollMovie(filters, excludedMovieIds, locale) {
-  const params = toDiscoverMovieParams(filters, locale);
+  const excludedOriginCountries = new Set(
+    toCountryCodes(filters.excludedOriginCountries)
+  );
+  const params = toDiscoverMovieParams(
+    filters,
+    locale,
+    excludedOriginCountries.size > 0 ? await getCountryCodes() : []
+  );
   params.withWatchMonetizationTypes = ROLL_MONETIZATION_TYPES.join("|");
   params.withWatchProviders ??= MAIN_WATCH_PROVIDER_IDS.join("|");
   params.watchRegion ??= locale.country;
@@ -109347,6 +109386,9 @@ async function rollMovie(filters, excludedMovieIds, locale) {
         locale.language,
         true
       );
+      if (movie.originCountry.some((code) => excludedOriginCountries.has(code))) {
+        continue;
+      }
       const countryWatchProviders = movie.watchProviders?.results.get(watchRegion);
       if (countryWatchProviders !== void 0 && isWatchable(countryWatchProviders, watchProviderIds)) {
         return new RollMovieResponseDto({
@@ -109375,6 +109417,13 @@ async function getDiscoverPage(params, page) {
   const pageParams = new DiscoverMovieParams(params);
   pageParams.page = page;
   return (await discoverMovie(pageParams)).results;
+}
+function getCountryCodes() {
+  countryCodes ??= getCountries().then((countries) => countries.map((i) => i.iso31661)).catch((error48) => {
+    countryCodes = void 0;
+    throw error48;
+  });
+  return countryCodes;
 }
 async function withOverview(movie) {
   if (!movie.overview) {
