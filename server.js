@@ -93352,8 +93352,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.26";
-  BUILD = "45";
+  VERSION3 = "1.0.27";
+  BUILD = "46";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -109279,14 +109279,10 @@ function toDiscoverMovieParams(filters, locale, countryCodes2 = []) {
     params.watchRegion = locale.country;
   }
   const releaseYearRange = toRange(filters.releaseYearRange);
-  if (releaseYearRange !== void 0) {
-    if (releaseYearRange[0] > MIN_RELEASE_YEAR) {
-      params.primaryReleaseDateGte = `${releaseYearRange[0]}-01-01`;
-    }
-    if (releaseYearRange[1] < (/* @__PURE__ */ new Date()).getFullYear()) {
-      params.primaryReleaseDateLte = `${releaseYearRange[1]}-12-31`;
-    }
+  if (releaseYearRange !== void 0 && releaseYearRange[0] > MIN_RELEASE_YEAR) {
+    params.primaryReleaseDateGte = `${releaseYearRange[0]}-01-01`;
   }
+  params.primaryReleaseDateLte = releaseYearRange !== void 0 && releaseYearRange[1] < (/* @__PURE__ */ new Date()).getFullYear() ? `${releaseYearRange[1]}-12-31` : toIsoDate(/* @__PURE__ */ new Date());
   const runtimeRange = toRange(filters.runtimeRange);
   if (runtimeRange !== void 0) {
     if (runtimeRange[0] > 0) {
@@ -109342,6 +109338,9 @@ function toRange(value) {
     return [value[0], value[1]];
   }
   return void 0;
+}
+function toIsoDate(date6) {
+  return date6.toISOString().slice(0, 10);
 }
 
 // src/services/person.service.ts
