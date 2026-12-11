@@ -93352,8 +93352,8 @@ var AI_PROMPT_TEMPLATE_PATH;
 function init() {
   TMDB_ACCESS_TOKEN = process.env.TMDB_ACCESS_TOKEN;
   OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-  VERSION3 = "1.0.27";
-  BUILD = "46";
+  VERSION3 = "1.0.28";
+  BUILD = "47";
   CORS_ORIGIN = process.env.CORS_ORIGIN;
   IP_API_URL = process.env.IP_API_URL;
   MOCK_CLIENT_IP = process.env.MOCK_CLIENT_IP || void 0;
@@ -109361,6 +109361,7 @@ var MAX_DISCOVER_PAGE = 500;
 var MAX_ROLL_PAGES = 16;
 var MAX_ROLL_CANDIDATES = 16;
 var ROLL_MONETIZATION_TYPES = ["flatrate", "free", "ads"];
+var TRAILER_VIDEO_TYPE = "Trailer";
 var countryCodes;
 async function rollMovie(filters, excludedMovieIds, locale) {
   const excludedOriginCountries = new Set(
@@ -109429,7 +109430,7 @@ async function getMovieCredits2(movieId, locale) {
 }
 async function getMovieVideos2(movieId, locale) {
   let videos = await getMovieVideos(movieId, locale.language);
-  if (videos.results.length === 0) {
+  if (!videos.results.some((i) => i.type === TRAILER_VIDEO_TYPE)) {
     videos = await getMovieVideos(movieId, DEFAULT_LOCALE.language);
   }
   return videos.results.map((i) => toVideoDto(i));
